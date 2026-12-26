@@ -571,7 +571,15 @@ if (bDestek) navigator.serviceWorker.addEventListener('message', (e) => { if (E[
 let kZaman = 0, kAday = [], kSira = 0, kDurum = '', kNo = 0;
 const sade = (m) => String(m || '').toLocaleLowerCase('tr').replace(/\([^)]*\)/g, ' ').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’‘`ʿʾ]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const KITAP = /kitab|kitap|roman|eser|öykü|hik[âa]ye|şiir|tefsir|ris[âa]le|d[iî]van|mesnev|deneme|novella|külliyat|masal|destan|otobiyografi|tiyatro oyunu/i, DEGIL = /film|dizi|albüm|şarkı|yazar(?!\S*\s+taraf)|oyuncu|şair(?!\S*\s+taraf)|yayınevi|grup|anlam ayrımı|liste maddesi|futbol|ilçe|köy/i;
-async function al(adres) { const k = new AbortController(), z = setTimeout(() => k.abort(), 9000); try { const r = await fetch(adres, { signal: k.signal, credentials: 'omit' }); return r.ok ? await r.json() : null; } catch { return null; } finally { clearTimeout(z); } }
+async function al(adres, kez = 3) {
+  for (let i = 0; i < kez; i++) {
+    if (i) await new Promise((r) => setTimeout(r, 1500 * i));
+    const k = new AbortController(), z = setTimeout(() => k.abort(), 7000);
+    try { const r = await fetch(adres, { signal: k.signal, credentials: 'omit' }); if (r.ok) return await r.json(); } catch {} finally { clearTimeout(z); }
+    if (!navigator.onLine) break;
+  }
+  return null;
+}
 const VIKI = 'https://tr.wikipedia.org/w/api.php?origin=*&format=json&formatversion=2&action=query&', VERI = 'https://www.wikidata.org/w/api.php?origin=*&format=json&formatversion=2&';
 function kisalt(m) {
   m = m.replace(/\s*\n\s*/g, ' ').replace(/\(\s*[,;]?\s*\)/g, '').replace(/\s+/g, ' ').trim(); if (m.length <= 650) return m;
@@ -594,12 +602,14 @@ async function kitapAra(elle) {
   const no = ++kNo; kDurum = 'ara'; kGoster();
   const [w, o] = await Promise.all([
     al(VIKI + 'generator=search&gsrlimit=10&gsrsearch=' + encodeURIComponent(ad) + '&prop=extracts%7Cdescription%7Cpageprops%7Cinfo&exintro=1&explaintext=1&exlimit=10&inprop=url&ppprop=wikibase_item'),
-    al('https://openlibrary.org/search.json?limit=5&fields=title,author_name,number_of_pages_median&title=' + encodeURIComponent(ad))
+    al('https://openlibrary.org/search.json?limit=5&fields=title,author_name,number_of_pages_median&title=' + encodeURIComponent(ad), 1)
   ]);
   if (no !== kNo || S.kitap.ad.trim() !== ad) return;
   const raf = (o?.docs || []).filter((x) => sade(x.title) === sade(ad));
-  kAday = (w?.query?.pages || []).map((p) => ({ p, u: uygun(ad, p) })).filter((x) => x.u).sort((a, b) => b.u - a.u || a.p.index - b.p.index).map(({ p, u }) => ({ ara: ad, baslik: p.title.replace(/\s*\([^)]*\)$/, ''), ozet: kisalt(p.extract), adres: p.fullurl, veri: p.pageprops?.wikibase_item, yazar: '', toplam: 0, raf: u === 3 ? raf : [] }));
+  kAday = (w?.query?.pages || []).map((p) => ({ p, u: uygun(ad, p) })).filter((x) => x.u).sort((a, b) => b.u - a.u || KITAP.test(b.p.description || '') - KITAP.test(a.p.description || '') || a.p.index - b.p.index).map(({ p, u }) => ({ ara: ad, baslik: p.title.replace(/\s*\([^)]*\)$/, ''), ozet: kisalt(p.extract), adres: p.fullurl, veri: p.pageprops?.wikibase_item, yazar: '', toplam: 0, raf: u === 3 ? raf : [] }));
   if (!kAday.length && raf.length) kAday = [{ ara: ad, baslik: raf[0].title, ozet: '', adres: '', yazar: '', toplam: 0, raf }];
+  // Kitabın kendi sayfası yoksa, giriş yazısında bu kitabı anan yazarın sayfası kullanılır.
+  if (!kAday.length && sade(ad).includes(' ')) { const y = (w?.query?.pages || []).find((p) => /yazar/i.test((p.description || '') + p.extract) && (' ' + sade(p.extract) + ' ').includes(' ' + sade(ad) + ' ')); if (y) kAday = [{ ara: ad, baslik: ad, ozet: 'Yazarı hakkında: ' + kisalt(y.extract), adres: y.fullurl, yazar: y.title.replace(/\s*\([^)]*\)$/, ''), toplam: 0, raf }]; }
   kSira = 0;
   if (!kAday.length) { kDurum = w ? 'yok:' + ad : 'ag'; if (eski) { bilgiKoy(null); } kGoster(); return; }
   await adayKoy(no);
@@ -607,10 +617,10 @@ async function kitapAra(elle) {
 async function adayKoy(no) {
   const a = kAday[kSira];
   if (a.veri && !a.bakildi) {
-    const [y, s] = await Promise.all(['P50', 'P1104'].map((x) => al(VERI + 'action=wbgetclaims&entity=' + a.veri + '&property=' + x)));
-    const deger = (r, x) => (r?.claims?.[x] || []).filter((c) => c.rank !== 'deprecated').map((c) => c.mainsnak?.datavalue?.value).filter(Boolean), kim = deger(y, 'P50').map((v) => v.id).filter(Boolean).slice(0, 3);
+    const y = await al(VERI + 'action=wbgetclaims&entity=' + a.veri + '&property=P50');
+    const kim = (y?.claims?.P50 || []).filter((c) => c.rank !== 'deprecated').map((c) => c.mainsnak?.datavalue?.value?.id).filter(Boolean).slice(0, 3);
     if (kim.length) { const e = await al(VERI + 'action=wbgetentities&props=labels&languages=tr%7Cen&ids=' + kim.join('%7C')); a.yazar = kim.map((i) => { const l = e?.entities?.[i]?.labels || {}; return (l.tr || l.en || l.mul)?.value; }).filter(Boolean).join(', '); }
-    a.toplam = sayi(Number(deger(s, 'P1104')[0]?.amount), 9999); a.bakildi = true;
+    a.bakildi = !!y;
   }
   if (no !== kNo) return;
   const r = a.raf.find((x) => !a.yazar || (x.author_name || []).some((n) => sade(n).split(' ').pop() === sade(a.yazar).split(' ').pop()));
