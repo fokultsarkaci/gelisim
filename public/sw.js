@@ -1,5 +1,5 @@
 // İnternet varken yeni sürümü alır, yoksa telefondaki kopyayı açar.
-const AD = 'gelisim-bulut-1', DOSYA = ['./', 'manifest.webmanifest', 'ikon-180.png', 'ikon-192.png', 'ikon-512.png'];
+const AD = 'gelisim-bulut-2', DOSYA = ['./', 'manifest.webmanifest', 'ikon-180.png', 'ikon-192.png', 'ikon-512.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(AD).then((c) => c.addAll(DOSYA)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('gelisim-') && x !== AD).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
@@ -13,5 +13,18 @@ self.addEventListener('fetch', (e) => {
     ag.catch(() => {});
     const bekle = new Promise((r) => setTimeout(() => r(eski), 2500));
     return Promise.race([ag.then((r) => (r.ok ? r : eski)).catch(() => eski), bekle]);
+  })());
+});
+self.addEventListener('push', (e) => {
+  let d = {}; try { d = e.data.json(); } catch {}
+  e.waitUntil(self.registration.showNotification(d.baslik || 'Gelişim', { body: d.metin || 'Bugünkü işlerine bak.', tag: d.is || 'gelisim', icon: 'ikon-192.png', lang: 'tr', data: d.is || '' }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const is = /^(kuran|trade|yuru|dua|kitap)$/.test(e.notification.data) ? e.notification.data : 'gun';
+  e.waitUntil((async () => {
+    const [p] = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    if (p) { p.postMessage({ git: is }); return p.focus(); }
+    return self.clients.openWindow('./#' + is);
   })());
 });

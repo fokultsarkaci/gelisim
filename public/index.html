@@ -96,6 +96,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
 .not small{display:block;color:var(--s);font-size:15px}
 .uyari{background:#fff3d6;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:16px}
 .saat{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:8px 0;border-bottom:1px solid var(--c)}
+.kbil{margin-top:14px;padding:16px;background:var(--a);border-radius:18px;overflow-wrap:anywhere}.kbil b,.kbil span,.kbil small{display:block}.kbil p{margin:10px 0}.kbil a{color:var(--m);display:inline-block;padding:6px 0}.kbil small{color:var(--s);font-size:15px;margin-top:6px}
 .saat input{width:150px;margin:0;text-align:center}
 @media(max-width:350px){.kutu b{font-size:18px}.sira b,h1{font-size:27px}.sat>span:first-child{width:96px}}
 </style>
@@ -139,6 +140,10 @@ const TK = /^\d{4}-\d{2}-\d{2}$/;
 const nesne = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
 const metin = (x, n) => (typeof x === 'string' ? x.slice(0, n || 5000) : '');
 const sayi = (x, en) => { const v = Math.floor(Number(x)); return Number.isFinite(v) && v > 0 ? Math.min(v, en) : 0; };
+function bilgiAl(b) {
+  b = nesne(b); if (!metin(b.ara)) return null;
+  return { ara: metin(b.ara, 200), baslik: metin(b.baslik, 200), yazar: metin(b.yazar, 200), toplam: sayi(b.toplam, 9999), ozet: metin(b.ozet, 1500), adres: /^https:\/\/tr\.wikipedia\.org\//.test(b.adres) ? metin(b.adres, 500) : '' };
+}
 function temizle(h) {
   h = nesne(h);
   const s = { v: 1, bas: TK.test(h.bas) ? h.bas : bugun(), oldu: {}, saat: {}, ertele: {}, not: {}, yuru: {}, duaYer: {}, duaBitti: {}, zikir: {}, kuran: sayi(h.kuran, 604), punto: sayi(h.punto, 26) || 19, kitap: {}, bitenler: [] };
@@ -152,7 +157,7 @@ function temizle(h) {
   gez(h.duaBitti, (k, x) => { if (x) s.duaBitti[k] = 1; });
   gez(h.zikir, (k, x) => { const o = {}; for (const z of ZIKIR) { const v = sayi(nesne(x)[z.id], z.hedef); if (v) o[z.id] = v; } if (Object.keys(o).length) s.zikir[k] = o; });
   const kt = nesne(h.kitap);
-  s.kitap = { ad: metin(kt.ad, 200), yazar: metin(kt.yazar, 200), toplam: sayi(kt.toplam, 9999), sayfa: sayi(kt.sayfa, 9999), not: metin(kt.not, 20000) };
+  s.kitap = { ad: metin(kt.ad, 200), yazar: metin(kt.yazar, 200), toplam: sayi(kt.toplam, 9999), sayfa: sayi(kt.sayfa, 9999), not: metin(kt.not, 20000), bilgi: bilgiAl(kt.bilgi) };
   if (Array.isArray(h.bitenler)) s.bitenler = h.bitenler.map(nesne).filter((b) => metin(b.ad)).slice(0, 500).map((b) => ({ ad: metin(b.ad, 200), yazar: metin(b.yazar, 200), gun: TK.test(b.gun) ? b.gun : bugun(), not: metin(b.not, 20000) }));
   return s;
 }
@@ -185,7 +190,7 @@ function isaretle(k, id, v) {
   if (v) o[id] = 1; else delete o[id];
   if (Object.keys(o).length) S.oldu[k] = o; else delete S.oldu[k];
   if (v && k < S.bas) S.bas = k;
-  kaydet();
+  kaydet(); planYolla();
 }
 function altYazi(k, id) {
   if (id === 'kuran') return S.kuran ? S.kuran + '. sayfadasın' : 'Kaldığın sayfayı yaz';
@@ -240,9 +245,9 @@ const E = {
     return h;
   },
   ayar() {
-    let h = '<h1>Ayarlar</h1><h2>İşlerin saati</h2><p class="s">Gün ekranı bu sıraya göre dizilir. Bildirim henüz bağlı değil.</p>';
+    let h = '<h1>Ayarlar</h1><h2>İşlerin saati</h2><p class="s">Gün ekranı bu sıraya göre dizilir, bildirim de bu saatte gelir.</p>';
     for (const [id, ad] of IS) h += '<label class="saat">' + ad + '<input type="time" id="saat-' + id + '" data-saat="' + id + '" value="' + S.saat[id] + '"></label>';
-    h += yedekEkrani() + '<h2>Elle yedek</h2><p class="s">Kayıtları metin olarak kopyalar.</p><div class="iki"><button class="d c" data-is="kopyala">Yedeği al</button><button class="d c" data-is="yedek">Yedekten yükle</button></div>';
+    h += bildirimEkrani() + yedekEkrani() + '<h2>Elle yedek</h2><p class="s">Kayıtları metin olarak kopyalar.</p><div class="iki"><button class="d c" data-is="kopyala">Yedeği al</button><button class="d c" data-is="yedek">Yedekten yükle</button></div>';
     if (mesaj) h += '<p role="status" style="margin-top:12px;font-weight:600">' + esc(mesaj) + '</p>';
     if (yedekAcik) h += '<label for="yedekm">Yedek metni</label><textarea id="yedekm" autocapitalize="off" autocorrect="off" spellcheck="false">' + (yedekAcik === 'al' ? esc(JSON.stringify(S)) : '') + '</textarea>' + (yedekAcik === 'yukle' ? '<button class="d g" data-is="yukle">Bu yedeği yükle</button>' : '');
     h += '<h2>Sıfırla</h2><button class="d c" data-is="sil">' + (silOnay ? 'Evet, bütün kayıtları sil' : 'Bütün kayıtları sil') + '</button>';
@@ -261,7 +266,7 @@ const E = {
   },
   kitap() {
     const k = S.kitap, y = k.toplam ? Math.min(100, Math.round(k.sayfa / k.toplam * 100)) : 0;
-    return geriUst(gunEtiket()) + '<h1>Kitap</h1><label for="kAd">Okuduğum kitap</label><input id="kAd" data-kitap="ad" value="' + esc(k.ad) + '" placeholder="Kitabın adı"><label for="kYazar">Yazar</label><input id="kYazar" data-kitap="yazar" value="' + esc(k.yazar) + '"><div class="iki" style="margin-top:0"><label for="kSayfa">Kaldığın sayfa<input id="kSayfa" data-kitap="sayfa" type="text" inputmode="numeric" value="' + (k.sayfa || '') + '"></label><label for="kToplam">Toplam sayfa<input id="kToplam" data-kitap="toplam" type="text" inputmode="numeric" value="' + (k.toplam || '') + '"></label></div><div class="cub"><i id="kCub" style="width:' + y + '%"></i></div>' + isDugme('kitap', 'Bugün okudum') + '<label for="kNot">Kitaptan notlarım</label><textarea id="kNot" data-kitap="not">' + esc(k.not) + '</textarea><p class="s" style="margin-top:12px">Kitap bilgisi ve mini özet henüz bağlı değil.</p>' + '<button class="d c g" data-is="kitapBitti">Kitabı bitirdim</button>' + (mesaj ? '<p role="status" style="margin-top:10px;font-weight:600">' + esc(mesaj) + '</p>' : '') + (S.bitenler.length ? '<h2>Bitirdiklerim</h2>' + S.bitenler.map((b) => '<div class="not"><small>' + uzun(b.gun) + ' ' + b.gun.slice(0, 4) + '</small><b>' + esc(b.ad) + '</b>' + (b.yazar ? '\n' + esc(b.yazar) : '') + (b.not ? '\n' + esc(b.not) : '') + '</div>').join('') : '');
+    return geriUst(gunEtiket()) + '<h1>Kitap</h1><label for="kAd">Okuduğum kitap</label><input id="kAd" data-kitap="ad" value="' + esc(k.ad) + '" placeholder="Kitabın adı" enterkeyhint="done"><div id="kBilgi" role="status">' + kitapBilgi() + '</div><label for="kYazar">Yazar</label><input id="kYazar" data-kitap="yazar" value="' + esc(k.yazar) + '"><div class="iki" style="margin-top:0"><label for="kSayfa">Kaldığın sayfa<input id="kSayfa" data-kitap="sayfa" type="text" inputmode="numeric" value="' + (k.sayfa || '') + '"></label><label for="kToplam">Toplam sayfa<input id="kToplam" data-kitap="toplam" type="text" inputmode="numeric" value="' + (k.toplam || '') + '"></label></div><div class="cub"><i id="kCub" style="width:' + y + '%"></i></div>' + isDugme('kitap', 'Bugün okudum') + '<label for="kNot">Kitaptan notlarım</label><textarea id="kNot" data-kitap="not">' + esc(k.not) + '</textarea>' + '<button class="d c g" data-is="kitapBitti">Kitabı bitirdim</button>' + (mesaj ? '<p role="status" style="margin-top:10px;font-weight:600">' + esc(mesaj) + '</p>' : '') + (S.bitenler.length ? '<h2>Bitirdiklerim</h2>' + S.bitenler.map((b) => '<div class="not"><small>' + uzun(b.gun) + ' ' + b.gun.slice(0, 4) + '</small><b>' + esc(b.ad) + '</b>' + (b.yazar ? '\n' + esc(b.yazar) : '') + (b.not ? '\n' + esc(b.not) : '') + '</div>').join('') : '');
   },
   dua() {
     const kendi = gunAdi(G), g = duaGun || kendi, L = DUA[g], n = L.filter((d) => d.t).length;
@@ -314,9 +319,10 @@ function git(e) {
   if (e === 'hafta') haf = 0;
   if (e === 'ay') ay = 0;
   if (e === 'dua' && ekran !== 'zikir') { duaGun = ''; }
-  silOnay = false; yedekAcik = false; mesaj = ''; yMesaj = ''; yDegisAcik = false;
+  silOnay = false; yedekAcik = false; mesaj = ''; yMesaj = ''; bMesaj = ''; yDegisAcik = false;
   ekran = e; ciz(true);
   if (e === 'ayar') durumBak();
+  if (e === 'kitap') kitapAra();
 }
 function cek(n) {
   const x = ZIKIR.find((z) => z.id === zk), o = { ...(S.zikir[G] || {}) }, v = Math.max(0, Math.min(x.hedef, n === null ? 0 : (o[zk] || 0) + n));
@@ -330,6 +336,7 @@ async function kopyala() {
   if (ekran === 'ayar') ciz();
 }
 const YAP = {
+  bAc() { bildirimAc(); }, bKapat() { bildirimKapat(); }, bDene() { bildirimDene(); }, kAra() { kitapAra(true); }, kSonraki() { kitapSonraki(); },
   yKur() { yedekBagla(true); }, yBagla() { yedekBagla(false); }, ySimdi() { esitle(true); }, yKapat() { yedekKapat(); yMesaj = 'Yedek bu telefonda kapatıldı. İnternetteki kopya duruyor.'; ciz(); durumBak(); }, yDegis() { yDegisAcik = !yDegisAcik; yMesaj = ''; ciz(); }, yDegistir() { sifreDegistir(); },
   'gun-'() { G = ekle(G, -1); ciz(true); }, 'gun+'() { if (G < bugun()) G = ekle(G, 1); ciz(true); },
   'hafta-'() { haf--; ciz(true); }, 'hafta+'() { if (haf < 0) haf++; ciz(true); },
@@ -343,14 +350,14 @@ const YAP = {
     S = temizle(h); kaydet(); yedekAcik = false; mesaj = 'Yedek yüklendi.'; ciz();
   },
   sil() { if (!silOnay) { silOnay = true; ciz(); return; } S = temizle({}); kaydet(); silOnay = false; const acikti = !!Y; if (Y) yedekKapat(); mesaj = 'Bu telefondaki kayıtlar silindi.' + (acikti ? ' İnternetteki yedek duruyor, bağlantısı kapatıldı.' : ''); ciz(); },
-  kitapBitti() { const k = S.kitap; if (!k.ad.trim()) { mesaj = 'Önce kitabın adını yaz.'; ciz(); return; } S.bitenler.unshift({ ad: k.ad, yazar: k.yazar, gun: G, not: k.not }); S.kitap = { ad: '', yazar: '', toplam: 0, sayfa: 0, not: '' }; mesaj = 'Kitap bitirdiklerine eklendi.'; kaydet(); ciz(); }
+  kitapBitti() { const k = S.kitap; if (!k.ad.trim()) { mesaj = 'Önce kitabın adını yaz.'; ciz(); return; } S.bitenler.unshift({ ad: k.ad, yazar: k.yazar, gun: G, not: k.not }); S.kitap = { ad: '', yazar: '', toplam: 0, sayfa: 0, not: '', bilgi: null }; kAday = []; kDurum = ''; mesaj = 'Kitap bitirdiklerine eklendi.'; kaydet(); ciz(); }
 };
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
   const d = b.dataset;
   if (d.git) git(d.git);
   else if (d.isaret) { isaretle(G, d.isaret, !oldu(G, d.isaret)); ciz(); }
-  else if (d.ertele) { const o = S.ertele[G] || (S.ertele[G] = {}); if (isDk(G, d.ertele) < 1439) o[d.ertele] = (o[d.ertele] || 0) + 1; kaydet(); ciz(); }
+  else if (d.ertele) { const o = S.ertele[G] || (S.ertele[G] = {}); if (isDk(G, d.ertele) < 1439) o[d.ertele] = (o[d.ertele] || 0) + 1; kaydet(); planYolla(); ciz(); }
   else if (d.sek) { duaSek = d.sek; duaGun = ''; ciz(true); }
   else if (d.duagun) { duaGun = d.duagun === gunAdi(G) ? '' : d.duagun; ciz(true); }
   else if (d.punto) { const no = gorunen(); S.punto = Math.max(16, Math.min(26, S.punto + Number(d.punto))); document.getElementById('duaL').style.fontSize = S.punto + 'px'; const el = no > 1 && app.querySelector('[data-no="' + no + '"]'); if (el) el.scrollIntoView(); kaydet(); }
@@ -367,6 +374,7 @@ document.addEventListener('input', (e) => {
   else if (d.saat) { if (/^\d\d:\d\d/.test(t.value)) S.saat[d.saat] = t.value.slice(0, 5); }
   else if (d.kitap) { const k = S.kitap; k[d.kitap] = d.kitap === 'sayfa' || d.kitap === 'toplam' ? sy(9999) : t.value; document.getElementById('kCub').style.width = (k.toplam ? Math.min(100, k.sayfa / k.toplam * 100) : 0) + '%'; }
   else return;
+  if (d.kitap === 'ad') { clearTimeout(kZaman); kZaman = setTimeout(kitapAra, 1200); }
   kaydet();
 });
 
@@ -390,10 +398,10 @@ async function sifrele(o, a) {
   const h = new Uint8Array(12 + c.length); h.set(iv); h.set(c, 12); return b64(h);
 }
 async function ac(m, a) { const h = coz64(m); return temizle(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: h.slice(0, 12) }, await aes(a, 'decrypt'), h.slice(12))))); }
-async function api(yol, metot, token, govde) {
+async function api(yol, metot, token, govde, kal) {
   const k = new AbortController(), z = setTimeout(() => k.abort(), 20000);
   try {
-    const r = await fetch('api/' + yol, { method: metot || 'GET', cache: 'no-store', signal: k.signal, headers: { ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(govde ? { 'Content-Type': 'application/json' } : {}) }, body: govde ? JSON.stringify(govde) : undefined });
+    const r = await fetch('api/' + yol, { method: metot || 'GET', cache: 'no-store', keepalive: !!kal, signal: k.signal, headers: { ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(govde ? { 'Content-Type': 'application/json' } : {}) }, body: govde ? JSON.stringify(govde) : undefined });
     return { d: r.status, ...(await r.json()) };
   } catch { return { d: 0 }; } finally { clearTimeout(z); }
 }
@@ -425,6 +433,7 @@ async function esitle(elle) {
         S = yeni; y.taban = uzak; y.ver = r.ver; y.son = r.zaman; yaz(); yYaz();
         if (degisti) ciz();
       }
+      bVar = !!r.bil;
       if (ayni(S, y.taban)) break;
       const kopya = JSON.parse(JSON.stringify(S)), p = await api('yedek', 'PUT', y.token, { veri: await sifrele(kopya, y.anahtar), eski: y.ver }); d = p.d;
       if (Y !== y) break;
@@ -436,6 +445,7 @@ async function esitle(elle) {
     }
   } catch { d = -1; }
   yIs = false; if (Y !== y) return;
+  if (d === 200 && !tekrar) planYolla();
   yHata = d === 200 ? '' : d === -1 ? 'Yedek açılamadı. Şifre değişmiş olabilir, kapatıp yeniden bağlan.' : hataYaz(d);
   if (d === 401) yHata = 'Yedek şifresi başka bir telefondan değişmiş. Kapatıp yeni şifreyle bağlan.';
   if (elle && !yHata) yMesaj = 'Yedeklendi.';
@@ -477,7 +487,7 @@ async function sifreDegistir() {
   } catch { yBildir('Olmadı, yeniden dene.'); }
   yIs = false; ciz(); yedekle(500);
 }
-function yedekKapat() { Y = null; yHata = ''; yDegisAcik = false; clearTimeout(yBekle); yYaz(); }
+function yedekKapat() { if (bUc) bildirimKapat(true); bVar = false; Y = null; yHata = ''; yDegisAcik = false; clearTimeout(yBekle); yYaz(); }
 function yedekEkrani() {
   const alan = (iki, yeni) => '<label for="ySifre">' + (yeni ? 'Yeni şifre' : 'Yedek şifresi') + '</label><input id="ySifre" type="password" autocomplete="' + (iki ? 'new-password' : 'current-password') + '" autocapitalize="off">' + (iki ? '<label for="ySifre2">Şifreyi bir daha yaz</label><input id="ySifre2" type="password" autocomplete="new-password" autocapitalize="off">' : '');
   const m = '<p role="status" id="yMesaj" style="margin-top:12px;font-weight:600">' + esc(yMesaj) + '</p>';
@@ -495,6 +505,135 @@ function yedekEkrani() {
   return h + '<p class="s">Kayıtların telefonda şifrelenip saklanır. Şifreyi unutursan yedeği kimse açamaz.</p>' + alan(true) + '<button class="d g" data-is="yKur">Yedeği kur</button>' + m;
 }
 addEventListener('online', () => { yedekle(1000); if (ekran === 'ayar' && !Y) durumBak(); });
+
+/* ---- bildirim ---- */
+const BA = 'gunluk-gelisim-bildirim';
+let bUc = (() => { try { return localStorage.getItem(BA) || ''; } catch { return ''; } })(), bVar = !!bUc, bPlan = '', bMesaj = '', bIs = false;
+const bDestek = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const bSakla = (u) => { bUc = u; try { if (u) localStorage.setItem(BA, u); else localStorage.removeItem(BA); } catch {} };
+const bBildir = (m) => { bMesaj = m; if (ekran === 'ayar' && !yaziyor()) ciz(); };
+function plan() {
+  const gun = bugun(), saat = {}, ertele = {};
+  for (const [id] of IS) { saat[id] = dk(S.saat[id]); if ((S.ertele[gun] || {})[id]) ertele[id] = isDk(gun, id); }
+  return { gun, fark: -new Date().getTimezoneOffset(), saat, ertele, oldu: Object.keys(S.oldu[gun] || {}) };
+}
+// Sunucuya yalnız saatler ve bugün biten işler gider; notlar, sayfa ve kitap gitmez.
+async function planYolla() {
+  if (!Y || !bVar) return; const p = plan(), m = JSON.stringify(p); if (m === bPlan) return;
+  bPlan = m; const r = await api('bildirim', 'PUT', Y.token, { plan: p }, true);
+  if (r.d !== 200 && bPlan === m) bPlan = ''; else if (r.bil === false) bVar = false;
+}
+async function aboneOl() {
+  const r = await api('bildirim', 'GET', Y.token); if (r.d !== 200) return hataYaz(r.d);
+  const kayit = await navigator.serviceWorker.ready, anahtar = coz64(r.anahtar.replace(/-/g, '+').replace(/_/g, '/'));
+  const a = await kayit.pushManager.getSubscription() || await kayit.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: anahtar });
+  const j = a.toJSON(), p = plan(), c = await api('bildirim', 'PUT', Y.token, { abone: { uc: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth }, plan: p });
+  if (c.d !== 200) return hataYaz(c.d);
+  bSakla(j.endpoint); bVar = true; bPlan = JSON.stringify(p); return '';
+}
+async function bildirimAc() {
+  if (bIs || !Y) return; bIs = true;
+  try {
+    if (await Notification.requestPermission() !== 'granted') bBildir('İzin verilmedi.');
+    else { bBildir('Açılıyor…'); const h = await aboneOl(); bBildir(h || 'Bildirim açıldı. Denemek için Deneme gönder’e bas.'); }
+  } catch { bBildir('Bildirim açılamadı, yeniden dene.'); }
+  bIs = false;
+}
+async function bildirimKapat(sessiz) {
+  const uc = bUc, t = Y && Y.token; bSakla(''); bPlan = '';
+  if (t) api('bildirim', 'DELETE', t, { uc }, true);
+  try { const a = await (await navigator.serviceWorker.ready).pushManager.getSubscription(); if (a) await a.unsubscribe(); } catch {}
+  if (!sessiz) bBildir('Bildirim bu telefonda kapatıldı.');
+}
+async function bildirimDene() {
+  if (bIs || !Y) return; bIs = true; bBildir('Gönderiliyor…');
+  const r = await api('bildirim', 'POST', Y.token, { uc: bUc }); bIs = false;
+  if (r.d === 404 || r.kod === 404 || r.kod === 410) { bSakla(''); try { await (await (await navigator.serviceWorker.ready).pushManager.getSubscription())?.unsubscribe(); } catch {} bBildir('Bağlantı eskimiş. Bildirimi yeniden aç.'); }
+  else bBildir(r.d !== 200 ? hataYaz(r.d) : r.kod >= 200 && r.kod < 300 ? 'Gönderildi. Birkaç saniyede gelir.' : 'Bildirim gönderilemedi (kod ' + r.kod + ').');
+}
+// Telefon aboneliği yenilediyse uygulama açılınca sunucuya yeniden bildirilir.
+async function bildirimBak() {
+  if (!Y || !bUc || !bDestek || Notification.permission !== 'granted') return;
+  try { const a = await (await navigator.serviceWorker.ready).pushManager.getSubscription(); if (!a || a.endpoint !== bUc) await aboneOl(); } catch {}
+}
+function bildirimEkrani() {
+  let h = '<h2>Bildirim</h2>';
+  const m = bMesaj ? '<p role="status" style="margin-top:12px;font-weight:600">' + esc(bMesaj) + '</p>' : '';
+  if (!bDestek) return h + '<p class="s">Bildirim için uygulamayı ana ekrandaki simgesinden aç.</p>';
+  if (!Y) return h + '<p class="s">Bildirim için önce aşağıdaki internet yedeğini kur.</p>';
+  if (Notification.permission === 'denied') return h + '<p class="s">Bildirim izni kapalı. iPhone’da Ayarlar, Bildirimler, Gelişim yolundan izin ver.</p>';
+  if (bUc && Notification.permission === 'granted') return h + '<p>Açık. Saati gelen iş bitmediyse haber verir.</p><div class="iki"><button class="d c" data-is="bDene">Deneme gönder</button><button class="d c" data-is="bKapat">Kapat</button></div>' + m;
+  return h + '<p class="s">Saati gelen iş bitmediyse telefonuna haber gelir. Bunun için sunucu işlerin saatini ve bugün hangisinin bittiğini görür.</p><button class="d g" data-is="bAc">Bildirimi aç</button>' + m;
+}
+if (bDestek) navigator.serviceWorker.addEventListener('message', (e) => { if (E[e.data?.git] && e.data.git !== 'zikir') { G = bugun(); git(e.data.git); } });
+
+/* ---- kitap bilgisi ---- */
+let kZaman = 0, kAday = [], kSira = 0, kDurum = '', kNo = 0;
+const sade = (m) => String(m || '').toLocaleLowerCase('tr').replace(/\([^)]*\)/g, ' ').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’‘`ʿʾ]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const KITAP = /kitab|kitap|roman|eser|öykü|hik[âa]ye|şiir|tefsir|ris[âa]le|d[iî]van|mesnev|deneme|novella|külliyat|masal|destan|otobiyografi|tiyatro oyunu/i, DEGIL = /film|dizi|albüm|şarkı|yazar(?!\S*\s+taraf)|oyuncu|şair(?!\S*\s+taraf)|yayınevi|grup|anlam ayrımı|liste maddesi|futbol|ilçe|köy/i;
+async function al(adres) { const k = new AbortController(), z = setTimeout(() => k.abort(), 9000); try { const r = await fetch(adres, { signal: k.signal, credentials: 'omit' }); return r.ok ? await r.json() : null; } catch { return null; } finally { clearTimeout(z); } }
+const VIKI = 'https://tr.wikipedia.org/w/api.php?origin=*&format=json&formatversion=2&action=query&', VERI = 'https://www.wikidata.org/w/api.php?origin=*&format=json&formatversion=2&';
+function kisalt(m) {
+  m = m.replace(/\s*\n\s*/g, ' ').replace(/\(\s*[,;]?\s*\)/g, '').replace(/\s+/g, ' ').trim(); if (m.length <= 650) return m;
+  const k = m.slice(0, 650), n = Math.max(k.lastIndexOf('. '), k.lastIndexOf('! '), k.lastIndexOf('? ')); return n > 200 ? k.slice(0, n + 1) : k.slice(0, k.lastIndexOf(' ')) + '…';
+}
+function uygun(ad, p) {
+  const a = sade(ad), b = sade(p.title), t = p.description || '', ilk = (p.extract || '').slice(0, 260);
+  if (!a || !b || !p.extract) return 0;
+  if (t ? !KITAP.test(t) && (DEGIL.test(t) || !KITAP.test(ilk)) : !KITAP.test(ilk)) return 0;
+  if (t && DEGIL.test(t) && !/roman|kitab|kitap|eser/i.test(t)) return 0;
+  if (a === b) return 3;
+  const x = a.split(' '), y = new Set(b.split(' ')), or = x.filter((w) => y.has(w)).length / x.length;
+  if (b.startsWith(a + ' ') || a.startsWith(b + ' ')) return b.length > 4 ? 2 : 0;
+  return or >= 0.75 && x.length > 1 ? 1 : 0;
+}
+async function kitapAra(elle) {
+  clearTimeout(kZaman); const ad = S.kitap.ad.trim(), eski = S.kitap.bilgi;
+  if (ad.length < 3) { kDurum = ''; kAday = []; if (eski) { S.kitap.bilgi = null; kaydet(); } kGoster(); return; }
+  if (elle !== true && ((eski && eski.ara === ad) || kDurum === 'yok:' + ad)) return;
+  const no = ++kNo; kDurum = 'ara'; kGoster();
+  const [w, o] = await Promise.all([
+    al(VIKI + 'generator=search&gsrlimit=10&gsrsearch=' + encodeURIComponent(ad) + '&prop=extracts%7Cdescription%7Cpageprops%7Cinfo&exintro=1&explaintext=1&exlimit=10&inprop=url&ppprop=wikibase_item'),
+    al('https://openlibrary.org/search.json?limit=5&fields=title,author_name,number_of_pages_median&title=' + encodeURIComponent(ad))
+  ]);
+  if (no !== kNo || S.kitap.ad.trim() !== ad) return;
+  const raf = (o?.docs || []).filter((x) => sade(x.title) === sade(ad));
+  kAday = (w?.query?.pages || []).map((p) => ({ p, u: uygun(ad, p) })).filter((x) => x.u).sort((a, b) => b.u - a.u || a.p.index - b.p.index).map(({ p, u }) => ({ ara: ad, baslik: p.title.replace(/\s*\([^)]*\)$/, ''), ozet: kisalt(p.extract), adres: p.fullurl, veri: p.pageprops?.wikibase_item, yazar: '', toplam: 0, raf: u === 3 ? raf : [] }));
+  if (!kAday.length && raf.length) kAday = [{ ara: ad, baslik: raf[0].title, ozet: '', adres: '', yazar: '', toplam: 0, raf }];
+  kSira = 0;
+  if (!kAday.length) { kDurum = w ? 'yok:' + ad : 'ag'; if (eski) { bilgiKoy(null); } kGoster(); return; }
+  await adayKoy(no);
+}
+async function adayKoy(no) {
+  const a = kAday[kSira];
+  if (a.veri && !a.bakildi) {
+    const [y, s] = await Promise.all(['P50', 'P1104'].map((x) => al(VERI + 'action=wbgetclaims&entity=' + a.veri + '&property=' + x)));
+    const deger = (r, x) => (r?.claims?.[x] || []).filter((c) => c.rank !== 'deprecated').map((c) => c.mainsnak?.datavalue?.value).filter(Boolean), kim = deger(y, 'P50').map((v) => v.id).filter(Boolean).slice(0, 3);
+    if (kim.length) { const e = await al(VERI + 'action=wbgetentities&props=labels&languages=tr%7Cen&ids=' + kim.join('%7C')); a.yazar = kim.map((i) => { const l = e?.entities?.[i]?.labels || {}; return (l.tr || l.en || l.mul)?.value; }).filter(Boolean).join(', '); }
+    a.toplam = sayi(Number(deger(s, 'P1104')[0]?.amount), 9999); a.bakildi = true;
+  }
+  if (no !== kNo) return;
+  const r = a.raf.find((x) => !a.yazar || (x.author_name || []).some((n) => sade(n).split(' ').pop() === sade(a.yazar).split(' ').pop()));
+  a.yazar ||= r?.author_name?.[0] || ''; a.toplam ||= sayi(r?.number_of_pages_median, 9999);
+  kDurum = ''; bilgiKoy(bilgiAl(a)); kGoster();
+}
+// Elle yazılan yazar ve sayfa sayısı korunur; yalnız boş olan ya da önceki aramanın doldurduğu alan değişir.
+function bilgiKoy(b) {
+  const k = S.kitap, e = k.bilgi || {};
+  for (const [x, id, bos] of [['yazar', 'kYazar', ''], ['toplam', 'kToplam', 0]]) if (!k[x] || k[x] === e[x]) { k[x] = b?.[x] || bos; const el = document.getElementById(id); if (el && el !== document.activeElement) el.value = k[x] || ''; }
+  k.bilgi = b; const c = document.getElementById('kCub'); if (c) c.style.width = (k.toplam ? Math.min(100, k.sayfa / k.toplam * 100) : 0) + '%';
+  kaydet();
+}
+function kitapSonraki() { if (kAday.length < 2) return; kSira = (kSira + 1) % kAday.length; kDurum = 'ara'; kGoster(); adayKoy(++kNo); }
+function kGoster() { const e = document.getElementById('kBilgi'); if (e) e.innerHTML = kitapBilgi(); }
+function kitapBilgi() {
+  const k = S.kitap, b = k.bilgi, d = (is, m) => '<button class="d c g" style="margin-top:12px" data-is="' + is + '">' + m + '</button>';
+  if (!k.ad.trim()) return '<p class="s" style="margin-top:8px">Adını yazınca bilgisi ve kısa tanıtımı gelir. Kitabın adı bunun için Vikipedi ve Open Library’de aranır.</p>';
+  if (kDurum === 'ara') return '<p class="s" style="margin-top:8px">Kitap aranıyor…</p>';
+  if (kDurum === 'ag') return '<p class="s" style="margin-top:8px">Kitap bilgisine ulaşılamadı.</p>' + d('kAra', 'Yeniden ara');
+  if (!b || b.ara !== k.ad.trim()) return kDurum.startsWith('yok:') ? '<p class="s" style="margin-top:8px">Bu kitabın bilgisi bulunamadı. Yazarı ve sayfa sayısını kendin yazabilirsin.</p>' : '';
+  return '<div class="kbil"><b>' + esc(b.baslik) + '</b>' + (b.yazar ? '<span class="s">' + esc(b.yazar) + '</span>' : '') + (b.ozet ? '<p>' + esc(b.ozet) + '</p>' : '<p class="s">Tanıtım yazısı bulunamadı.</p>') + (b.adres ? '<a href="' + esc(b.adres) + '" target="_blank" rel="noopener">Vikipedi’den (CC BY-SA)</a>' : '<span class="s">Kaynak: Open Library</span>') + (b.toplam ? '<small>Sayfa sayısı baskıya göre değişir, farklıysa düzelt.</small>' : '') + '</div>' + (kAday.length > 1 ? d('kSonraki', 'Bu kitap değil') : '');
+}
 
 /* ---- duada kalınan yer ---- */
 function gorunen() {
@@ -527,7 +666,8 @@ setInterval(gunBak, 15000);
 addEventListener('focus', gunBak); addEventListener('pageshow', gunBak);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { gunBak(); yedekle(300); } else if (yazZaman) { clearTimeout(yazZaman); yazZaman = 0; kaydet(); } if (document.hidden && Y && !ayni(S, Y.taban)) esitle(); });
 addEventListener('storage', (e) => { if (e.key === ANAHTAR && e.newValue) { try { S = temizle(JSON.parse(e.newValue)); ciz(); } catch {} } });
-yaz(); ciz(true); yedekle(300);
+if (location.hash) { const i = location.hash.slice(1); if (AD[i]) ekran = i; history.replaceState(null, '', location.pathname); }
+yaz(); ciz(true); yedekle(300); bildirimBak(); if (ekran === 'kitap') kitapAra();
 if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 }
