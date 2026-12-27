@@ -36,7 +36,7 @@ export async function gonder(abone, v, ileti) {
   for (const bekle of [0, 1500, 4000]) {
     if (bekle) await new Promise((r) => setTimeout(r, bekle));
     try {
-      const r = await fetch(abone.uc, { method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(15000), headers: { Authorization: 'vapid t=' + await imza(abone.uc, v) + ', k=' + v.acik, 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '3600', Urgency: 'high', Topic: ileti.is }, body: await sifrele(abone, JSON.stringify(ileti)) });
+      const r = await fetch(abone.uc, { method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(15000), headers: { Authorization: 'vapid t=' + await imza(abone.uc, v) + ', k=' + v.acik, 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '3600', Urgency: 'high', Topic: ileti.etiket || ileti.is }, body: await sifrele(abone, JSON.stringify(ileti)) });
       d = r.status; await r.body?.cancel();
     } catch { d = 0; }
     if (d && d !== 429 && d < 500) break;

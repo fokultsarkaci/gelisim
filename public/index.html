@@ -50,7 +50,7 @@ p{margin:0}.s{color:var(--s)}
 .kutu .isaret{position:absolute;top:6px;right:6px;width:48px;height:48px;display:grid;place-items:center}
 .isaret svg{width:28px;height:28px}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--c);padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
-nav div{max-width:456px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+nav div{max-width:456px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
 nav button{height:50px;border-radius:18px;font-weight:600;font-size:16px;color:var(--s)}
 nav [aria-current]{background:var(--a);color:var(--m)}
 .lej{display:flex;gap:18px;margin-top:10px;font-size:16px;color:var(--s)}
@@ -98,7 +98,19 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
 .saat{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:8px 0;border-bottom:1px solid var(--c)}
 .kbil{margin-top:14px;padding:16px;background:var(--a);border-radius:18px;overflow-wrap:anywhere}.kbil b,.kbil span,.kbil small{display:block}.kbil p{margin:10px 0}.kbil a{color:var(--m);display:inline-block;padding:6px 0}.kbil small{color:var(--s);font-size:15px;margin-top:6px}
 .saat input{width:150px;margin:0;text-align:center}
-@media(max-width:350px){.kutu b{font-size:18px}.sira b,h1{font-size:27px}.sat>span:first-child{width:96px}}
+#isSaat{flex:none;width:128px;margin:0;text-align:center}
+.isek{display:flex;align-items:center;gap:10px;margin-top:10px}.isek label{flex:1;margin:0;font-weight:400;color:var(--s)}.isek .d{padding:0 22px}
+.is{border-bottom:1px solid var(--c)}.is>div:first-child{display:flex;align-items:center}
+.is .tk{flex:1;display:flex;align-items:center;gap:13px;min-height:64px;padding:10px 0;text-align:left}
+.is .tk svg{flex:none;width:32px;height:32px}
+.is b{display:block;font-size:18px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}.is small{display:block;font-size:15px;color:var(--m);font-weight:600}
+.is .at{flex:none;height:44px;padding:0 10px;font-size:16px;font-weight:600;color:var(--m)}
+.is.t b{color:var(--s);font-weight:400;text-decoration:line-through}.is.t small{color:var(--s);font-weight:400}
+.is.t circle{fill:var(--m);stroke:var(--m)}.is.t path{stroke:#fff}
+.isd{padding:0 0 16px}.isd input{margin-top:0}
+.isb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:6px 6px 6px 16px;border-radius:18px;background:var(--a)}.isb .d{min-height:44px;background:#fff;color:var(--m);font-size:16px}
+@media(max-width:380px){nav{padding-left:6px;padding-right:6px}nav button{font-size:15px}}
+@media(max-width:350px){nav button{font-size:14px}.kutu b{font-size:18px}.sira b,h1{font-size:27px}.sat>span:first-child{width:96px}}
 </style>
 </head>
 <body>
@@ -136,7 +148,7 @@ const uzun = (k) => tarih(k).getDate() + ' ' + AY[tarih(k).getMonth()];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /* ---- kayıt ---- */
-const TK = /^\d{4}-\d{2}-\d{2}$/;
+const TK = /^\d{4}-\d{2}-\d{2}$/, SK = /^([01]\d|2[0-3]):[0-5]\d$/, IK = /^i[a-z0-9]{6,20}$/;
 const nesne = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
 const metin = (x, n) => (typeof x === 'string' ? x.slice(0, n || 5000) : '');
 const sayi = (x, en) => { const v = Math.floor(Number(x)); return Number.isFinite(v) && v > 0 ? Math.min(v, en) : 0; };
@@ -146,7 +158,7 @@ function bilgiAl(b) {
 }
 function temizle(h) {
   h = nesne(h);
-  const s = { v: 1, bas: TK.test(h.bas) ? h.bas : bugun(), oldu: {}, saat: {}, ertele: {}, not: {}, yuru: {}, duaYer: {}, duaBitti: {}, zikir: {}, kuran: sayi(h.kuran, 604), punto: sayi(h.punto, 26) || 19, kitap: {}, bitenler: [] };
+  const s = { v: 1, bas: TK.test(h.bas) ? h.bas : bugun(), oldu: {}, saat: {}, ertele: {}, not: {}, yuru: {}, duaYer: {}, duaBitti: {}, zikir: {}, isler: {}, kuran: sayi(h.kuran, 604), punto: sayi(h.punto, 26) || 19, kitap: {}, bitenler: [] };
   for (const [id, , v] of IS) { const x = nesne(h.saat)[id]; s.saat[id] = /^([01]\d|2[0-3]):[0-5]\d$/.test(x) ? x : v; }
   const gez = (o, f) => { for (const [k, x] of Object.entries(nesne(o))) if (TK.test(k)) f(k, x); };
   gez(h.oldu, (k, x) => { const o = {}; for (const [id] of IS) if (nesne(x)[id]) o[id] = 1; if (Object.keys(o).length) s.oldu[k] = o; });
@@ -156,6 +168,7 @@ function temizle(h) {
   gez(h.duaYer, (k, x) => { if (sayi(x, 99)) s.duaYer[k] = sayi(x, 99); });
   gez(h.duaBitti, (k, x) => { if (x) s.duaBitti[k] = 1; });
   gez(h.zikir, (k, x) => { const o = {}; for (const z of ZIKIR) { const v = sayi(nesne(x)[z.id], z.hedef); if (v) o[z.id] = v; } if (Object.keys(o).length) s.zikir[k] = o; });
+  gez(h.isler, (k, x) => { const o = {}; for (const [id, i] of Object.entries(nesne(x)).slice(0, 200)) if (IK.test(id) && metin(nesne(i).a).trim()) o[id] = { a: metin(i.a, 120), ...(SK.test(i.s) ? { s: i.s } : {}), ...(i.b ? { b: 1 } : {}) }; if (Object.keys(o).length) s.isler[k] = o; });
   const kt = nesne(h.kitap);
   s.kitap = { ad: metin(kt.ad, 200), yazar: metin(kt.yazar, 200), toplam: sayi(kt.toplam, 9999), sayfa: sayi(kt.sayfa, 9999), not: metin(kt.not, 20000), bilgi: bilgiAl(kt.bilgi) };
   if (Array.isArray(h.bitenler)) s.bitenler = h.bitenler.map(nesne).filter((b) => metin(b.ad)).slice(0, 500).map((b) => ({ ad: metin(b.ad, 200), yazar: metin(b.yazar, 200), gun: TK.test(b.gun) ? b.gun : bugun(), not: metin(b.not, 20000) }));
@@ -199,6 +212,53 @@ function altYazi(k, id) {
   if (id === 'dua') return gunAdi(k) + ' duaları ve zikirler';
   return S.kitap.ad ? S.kitap.ad + (S.kitap.sayfa ? ', ' + S.kitap.sayfa + '. sayfa' : '') : 'Okuduğun kitabı yaz';
 }
+/* ---- her gün değişen işler: S.isler[gün][kimlik] = { a: ad, s: saat, b: bitti } ---- */
+let IG = bugun(), isAcik = '', isSon = null, isAd = '', isVakit = '';
+const isL = (k) => Object.entries(S.isler[k] || {}).sort(([x, a], [y, b]) => (a.s || '99').localeCompare(b.s || '99') || (x < y ? -1 : 1));
+const isTop = (g) => g.reduce((t, k) => { for (const [, i] of isL(k)) t[i.b ? 0 : 1]++; return t; }, [0, 0]);
+function isKoy(k, id, i) { if (i) (S.isler[k] ||= {})[id] = i; else if (S.isler[k]) { delete S.isler[k][id]; if (!Object.keys(S.isler[k]).length) delete S.isler[k]; } }
+const isHedef = (k) => (k === bugun() ? ekle(k, 1) : bugun());
+const isGun = (k) => { const t = bugun(); return (k === t ? 'Bugün, ' : k === ekle(t, 1) ? 'Yarın, ' : k === ekle(t, -1) ? 'Dün, ' : '') + uzun(k) + ' ' + gunAdi(k); };
+const isDun = () => (IG === bugun() ? isL(ekle(IG, -1)).filter(([, i]) => !i.b) : []);
+function isBaslik() { const [b, k] = isTop([IG]); return !b && !k ? 'Liste boş' : !k ? 'Hepsi bitti' : b ? b + ' iş bitti, ' + k + ' kaldı' : k + ' iş var'; }
+function isListe() {
+  const dun = isDun(); let h = '';
+  if (isSon) h += '<div class="isb" role="status"><span>' + isSon.m + '</span><button class="d" data-is="isGeri">Geri al</button></div>';
+  if (dun.length) h += '<div class="isb"><span>Dünden ' + dun.length + ' iş kaldı</span><button class="d" data-is="isDun">Bugüne al</button></div>';
+  h += '<div style="margin-top:12px">';
+  for (const [id, i] of isL(IG)) {
+    const a = isAcik === id;
+    h += '<div class="is' + (i.b ? ' t' : '') + '"><div><button class="tk" data-gi="tik" data-id="' + id + '" aria-pressed="' + !!i.b + '">' + tik(i.b) + '<span>' + (i.s ? '<small>' + i.s + '</small>' : '') + '<b>' + esc(i.a) + '</b></span></button>'
+      + (i.b ? '' : '<button class="at" data-gi="at" data-id="' + id + '">' + (IG === bugun() ? 'Yarına' : 'Bugüne') + '</button>')
+      + '<button class="ok" data-gi="ac" data-id="' + id + '" aria-expanded="' + a + '" aria-label="Düzenle: ' + esc(i.a) + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>'
+      + (a ? '<div class="isd"><input data-alan="a" maxlength="120" aria-label="İşin adı" value="' + esc(i.a) + '"><div class="isek"><label for="isDs">Saat</label><input id="isDs" type="time" data-alan="s" value="' + (i.s || '') + '" style="flex:none;width:128px;margin:0;text-align:center"></div><div class="iki"><button class="d c" data-gi="sil" data-id="' + id + '">Sil</button><button class="d" data-gi="ac" data-id="' + id + '">Tamam</button></div></div>' : '') + '</div>';
+  }
+  return h + '</div>';
+}
+// Yalnız başlık ve liste yenilenir; yazı kutusu ve klavye yerinde kalır.
+function isCiz() { const l = document.getElementById('isListe'); if (!l) return; l.innerHTML = isListe(); document.getElementById('isBas').textContent = isBaslik(); }
+function isBitir() { kaydet(); planYolla(); isCiz(); }
+function isEkle() {
+  const a = isAd.trim(), el = document.getElementById('isAd'); if (!a) { el.focus(); return; }
+  isKoy(IG, 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6).padEnd(4, '0'), { a: a.slice(0, 120), ...(SK.test(isVakit) ? { s: isVakit } : {}) });
+  isAd = isVakit = el.value = document.getElementById('isSaat').value = ''; isSon = null; isBitir(); el.focus();
+}
+function isYap(ne, id) {
+  const i = (S.isler[IG] || {})[id]; if (!i) return;
+  if (ne === 'ac') { isAcik = isAcik === id ? '' : id; isSon = null; isBitir(); return; }
+  isAcik = ''; isSon = null;
+  if (ne === 'tik') { if (i.b) delete i.b; else i.b = 1; }
+  else {
+    const h = ne === 'at' ? isHedef(IG) : '';
+    isKoy(IG, id); if (h) isKoy(h, id, i);
+    isSon = { l: [[id, i]], k: IG, h, m: h ? (h === bugun() ? 'Bugüne alındı' : 'Yarına atıldı') : 'Silindi' };
+  }
+  isBitir();
+}
+function isOzet(g, o, ad) {
+  const [b, k] = isTop(g), [e] = isTop(o);
+  return b + k || e ? '<h2>Günlük işler</h2><p>' + ad + ' ' + b + ' iş bitti' + (k ? ', ' + k + ' iş kaldı' : '') + '.</p><p class="s">' + (e ? 'Önceki aynı günlerde ' + e + ' iş bitmişti. ' : '') + 'Yukarıdaki beş işin hesabına katılmaz.</p>' : '';
+}
 const ok = (yon) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (yon < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
 const tik = (v) => '<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="' + (v ? '#fff' : 'none') + '" stroke="' + (v ? '#fff' : '#8d7581') + '" stroke-width="1.6"/>' + (v ? '<path d="M8.5 14.4l3.9 3.9 7.3-8.2" fill="none" stroke="#6b3a55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' : '') + '</svg>';
 const ustOk = (ad, geri, ileri, ileriVar) => '<div class="ust"><button class="ok" data-is="' + geri + '" aria-label="Önceki">' + ok(-1) + '</button><span>' + ad + '</span><button class="ok" data-is="' + ileri + '" aria-label="Sonraki"' + (ileriVar ? '' : ' disabled') + '>' + ok(1) + '</button></div>';
@@ -216,6 +276,9 @@ const E = {
     for (const id of sr) if (id !== ilk) { const v = oldu(G, id); h += '<div class="kutu' + (v ? ' t' : '') + '"><button class="ac" data-git="' + id + '"><span>' + isSaat(G, id) + '</span><span><b>' + AD[id] + '</b><small>' + esc(altYazi(G, id)) + '</small></span></button><button class="isaret" data-isaret="' + id + '" aria-pressed="' + v + '" aria-label="' + AD[id] + (v ? ' bitti, geri al' : ' bitti olarak işaretle') + '">' + tik(v) + '</button></div>'; }
     return h + '</div>';
   },
+  isler() {
+    return ustOk(isGun(IG), 'isler-', 'isler+', IG < ekle(bugun(), 30)) + '<h1 id="isBas">' + isBaslik() + '</h1><input id="isAd" type="text" maxlength="120" placeholder="Yeni iş yaz" aria-label="Yeni iş" enterkeyhint="done" autocomplete="off" style="margin-top:18px" value="' + esc(isAd) + '"><div class="isek"><label for="isSaat">Saat, istersen</label><input id="isSaat" type="time" value="' + isVakit + '"><button class="d" data-is="isEkle">Ekle</button></div><div id="isListe">' + isListe() + '</div>';
+  },
   hafta() {
     const t = bugun(), p = ekle(hafBas(t), haf * 7), son = ekle(p, 6), bit = son < t ? son : t;
     const g = aralik(p, bit), o = g.map((k) => ekle(k, -7)), hepO = aralik(ekle(p, -7), ekle(p, -1)), eski = top(hepO) > 0, f = top(g) - top(o);
@@ -227,7 +290,7 @@ const E = {
     h += '<svg viewBox="0 0 346 178" role="img" aria-label="Hafta içinde biriken iş sayısı" style="display:block;width:100%;margin-top:14px"><path d="M0 150.5H346" stroke="#eadfe5" stroke-width="1.5"/>' + (eski ? '<path d="' + yol(hepO) + '" fill="none" stroke="#c9b3bf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' : '') + '<path d="' + yol(g) + '" fill="none" stroke="#6b3a55" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="' + X(g.length - 1) + '" cy="' + Y(top(g)) + '" r="6" fill="#6b3a55"/>' + KISA.map((a, i) => '<text x="' + X(i) + '" y="173" text-anchor="middle" font-size="15" fill="#6f5c66">' + a + '</text>').join('') + '</svg>';
     h += '<div class="lej"><span><i></i>' + (haf ? 'O hafta' : 'Bu hafta') + '</span>' + (eski ? '<span><i class="o"></i>Önceki hafta</span>' : '') + '</div>';
     for (const [id, ad] of IS) { const a = isSay(g, id), c = isSay(o, id); h += '<div class="sat"><span>' + ad + '</span><div><i style="width:' + Math.max(a / 7 * 100, 1) + '%"></i>' + (eski ? '<i class="o" style="width:' + Math.max(c / 7 * 100, 1) + '%"></i>' : '') + '</div><span>' + a + ' gün</span></div>'; }
-    return h;
+    return h + isOzet(g, o, haf ? 'O hafta' : 'Bu hafta');
   },
   ay() {
     const t = bugun(), d = tarih(t), i0 = new Date(d.getFullYear(), d.getMonth() + ay, 1, 12), ilk = anah(i0), son = anah(new Date(i0.getFullYear(), i0.getMonth() + 1, 0, 12));
@@ -242,7 +305,7 @@ const E = {
     for (let b = 1; b <= tarih(son).getDate(); b += 7) { const sg = Math.min(b + 6, tarih(son).getDate()), w = aralik(ekle(ilk, b - 1), ekle(ilk, sg - 1)).filter((k) => k >= bas && k <= bit); h += '<div><small>' + (b === sg ? b : b + '-' + sg) + ' ' + AY[i0.getMonth()] + '</small><b>' + (w.length ? '%' + yuzde(w) : '–') + '</b></div>'; }
     h += '</div>' + (eski ? '<div class="lej" style="margin-top:20px"><span><i class="o" style="width:12px;height:12px;border-radius:6px"></i>' + A + '</span><span><i style="width:12px;height:12px;border-radius:6px"></i>' + AY[i0.getMonth()] + '</span></div>' : '');
     for (const [id, ad] of IS) { const p = isSay(g, id) / g.length, q = eski ? isSay(o, id) / o.length : 0, x = (v) => (9 + v * 328).toFixed(1); h += '<div class="ayl"><p><span>' + ad + '</span><span>%' + Math.round(p * 100) + '</span></p><svg viewBox="0 0 346 22" preserveAspectRatio="none" aria-hidden="true"><path d="M9 11H337" stroke="#eadfe5" stroke-width="3" stroke-linecap="round"/><path d="M' + x(eski ? q : 0) + ' 11H' + x(p) + '" stroke="#c9b3bf" stroke-width="5"/>' + (eski ? '<circle cx="' + x(q) + '" cy="11" r="6" fill="#c9b3bf"/>' : '') + '<circle cx="' + x(p) + '" cy="11" r="8" fill="#6b3a55"/></svg></div>'; }
-    return h;
+    return h + isOzet(aralik(ilk, bit), oHep.slice(0, kac), ay ? 'O ay' : 'Bu ay');
   },
   ayar() {
     let h = '<h1>Ayarlar</h1><h2>İşlerin saati</h2><p class="s">Gün ekranı bu sıraya göre dizilir, bildirim de bu saatte gelir.</p>';
@@ -306,8 +369,8 @@ const kuranAlt = () => S.kuran ? '604 sayfanın ' + S.kuran + '. sayfasındasın
 function ciz(basa) {
   const y = scrollY;
   app.innerHTML = (kayitVar ? '' : '<p class="uyari">Bu tarayıcı kayıt tutmaya izin vermiyor. Yaptığın işaretler sayfa kapanınca silinir.</p>') + (bozuk ? '<p class="uyari">Eski kayıt okunamadı. Bir kopyası telefonda saklandı.</p>' : '') + E[ekran]();
-  const ana = ['gun', 'hafta', 'ay', 'ayar'].includes(ekran) ? ekran : 'gun';
-  nav.innerHTML = '<div>' + [['gun', 'Gün'], ['hafta', 'Hafta'], ['ay', 'Ay'], ['ayar', 'Ayarlar']].map(([i, a]) => '<button data-git="' + i + '"' + (i === ana ? ' aria-current="page"' : '') + '>' + a + '</button>').join('') + '</div>';
+  const ana = ['gun', 'isler', 'hafta', 'ay', 'ayar'].includes(ekran) ? ekran : 'gun';
+  nav.innerHTML = '<div>' + [['gun', 'Gün'], ['isler', 'İşler'], ['hafta', 'Hafta'], ['ay', 'Ay'], ['ayar', 'Ayarlar']].map(([i, a]) => '<button data-git="' + i + '"' + (i === ana ? ' aria-current="page"' : '') + '>' + a + '</button>').join('') + '</div>';
   if (!basa) { scrollTo(0, y); return; }
   scrollTo(0, 0);
   const secili = app.querySelector('.gunler [aria-pressed=true]');
@@ -316,6 +379,8 @@ function ciz(basa) {
 }
 function git(e) {
   if (e === 'gun' && ekran === 'gun') G = bugun();
+  if (e === 'isler') IG = bugun();
+  isAcik = ''; isSon = null;
   if (e === 'hafta') haf = 0;
   if (e === 'ay') ay = 0;
   if (e === 'dua' && ekran !== 'zikir') { duaGun = ''; }
@@ -339,6 +404,9 @@ const YAP = {
   bAc() { bildirimAc(); }, bKapat() { bildirimKapat(); }, bDene() { bildirimDene(); }, kAra() { kitapAra(true); }, kSonraki() { kitapSonraki(); },
   yKur() { yedekBagla(true); }, yBagla() { yedekBagla(false); }, ySimdi() { esitle(true); }, yKapat() { yedekKapat(); yMesaj = 'Yedek bu telefonda kapatıldı. İnternetteki kopya duruyor.'; ciz(); durumBak(); }, yDegis() { yDegisAcik = !yDegisAcik; yMesaj = ''; ciz(); }, yDegistir() { sifreDegistir(); },
   'gun-'() { G = ekle(G, -1); ciz(true); }, 'gun+'() { if (G < bugun()) G = ekle(G, 1); ciz(true); },
+  'isler-'() { IG = ekle(IG, -1); isAcik = ''; isSon = null; ciz(true); }, 'isler+'() { if (IG < ekle(bugun(), 30)) IG = ekle(IG, 1); isAcik = ''; isSon = null; ciz(true); },
+  isEkle, isGeri() { if (!isSon) return; for (const [id, i] of isSon.l) { if (isSon.h) isKoy(isSon.h, id); isKoy(isSon.k, id, i); } isSon = null; isBitir(); },
+  isDun() { const k = ekle(IG, -1), l = isDun(); for (const [id, i] of l) { isKoy(k, id); isKoy(IG, id, i); } isSon = { l, k, h: IG, m: l.length + ' iş bugüne alındı' }; isBitir(); },
   'hafta-'() { haf--; ciz(true); }, 'hafta+'() { if (haf < 0) haf++; ciz(true); },
   'ay-'() { ay--; ciz(true); }, 'ay+'() { if (ay < 0) ay++; ciz(true); },
   cek() { cek(1); }, cekGeri() { cek(-1); }, cekSifir() { cek(null); },
@@ -347,6 +415,7 @@ const YAP = {
   yukle() {
     let h; try { h = JSON.parse(document.getElementById('yedekm').value.trim()); } catch {}
     if (!h || h.v !== 1 || typeof h.oldu !== 'object') { mesaj = 'Bu metin bir yedek değil. Tamamını yapıştırdığından emin ol.'; ciz(); return; }
+    if (!h.isler) h.isler = S.isler; // İşler sekmesinden önce alınmış yedek
     S = temizle(h); kaydet(); yedekAcik = false; mesaj = 'Yedek yüklendi.'; ciz();
   },
   sil() { if (!silOnay) { silOnay = true; ciz(); return; } S = temizle({}); kaydet(); silOnay = false; const acikti = !!Y; if (Y) yedekKapat(); mesaj = 'Bu telefondaki kayıtlar silindi.' + (acikti ? ' İnternetteki yedek duruyor, bağlantısı kapatıldı.' : ''); ciz(); },
@@ -356,6 +425,7 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
   const d = b.dataset;
   if (d.git) git(d.git);
+  else if (d.gi) isYap(d.gi, d.id);
   else if (d.isaret) { isaretle(G, d.isaret, !oldu(G, d.isaret)); ciz(); }
   else if (d.ertele) { const o = S.ertele[G] || (S.ertele[G] = {}); if (isDk(G, d.ertele) < 1439) o[d.ertele] = (o[d.ertele] || 0) + 1; kaydet(); planYolla(); ciz(); }
   else if (d.sek) { duaSek = d.sek; duaGun = ''; ciz(true); }
@@ -368,7 +438,10 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('input', (e) => {
   const t = e.target, d = t.dataset, sy = (en) => { const v = sayi(t.value.replace(/\D/g, ''), en); t.value = v || ''; return v; };
-  if (t.id === 'kuranSayfa') { S.kuran = sy(604); document.getElementById('kuranCub').style.width = S.kuran / 604 * 100 + '%'; document.getElementById('kuranAlt').textContent = kuranAlt(); }
+  if (t.id === 'isAd') { isAd = t.value; return; }
+  if (t.id === 'isSaat') { isVakit = t.value.slice(0, 5); return; }
+  if (d.alan) { const i = (S.isler[IG] || {})[isAcik]; if (!i) return; if (d.alan === 'a') { if (t.value.trim()) i.a = t.value.trim().slice(0, 120); } else if (SK.test(t.value.slice(0, 5))) i.s = t.value.slice(0, 5); else delete i.s; }
+  else if (t.id === 'kuranSayfa') { S.kuran = sy(604); document.getElementById('kuranCub').style.width = S.kuran / 604 * 100 + '%'; document.getElementById('kuranAlt').textContent = kuranAlt(); }
   else if (t.id === 'tradeNot') { if (t.value.trim()) S.not[G] = t.value.slice(0, 5000); else delete S.not[G]; }
   else if (t.id === 'yuruDk') { const v = sy(999); if (v) S.yuru[G] = v; else delete S.yuru[G]; }
   else if (d.saat) { if (/^\d\d:\d\d/.test(t.value)) S.saat[d.saat] = t.value.slice(0, 5); }
@@ -378,10 +451,16 @@ document.addEventListener('input', (e) => {
   kaydet();
 });
 
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.isComposing) return; const t = e.target;
+  if (t.id === 'isAd' || t.id === 'isSaat') { e.preventDefault(); isEkle(); }
+  else if (t.dataset && t.dataset.alan) { e.preventDefault(); isYap('ac', isAcik); }
+});
+
 /* ---- şifreli internet yedeği ---- */
 const YA = 'gunluk-gelisim-yedek', EN_AZ = 12;
 let Y = (() => { try { const y = JSON.parse(localStorage.getItem(YA)); return y && y.token && y.anahtar ? y : null; } catch { return null; } })();
-let yMesaj = '', yDurum, yDegisAcik = false, yIs = false, yBekle = 0, yHata = '';
+let yMesaj = '', yDurum, yDegisAcik = false, yIs = false, yBekle = 0, yHata = '', yEski = false;
 const yYaz = () => { try { if (Y) localStorage.setItem(YA, JSON.stringify(Y)); else localStorage.removeItem(YA); } catch {} };
 const b64 = (u) => { let m = ''; for (let i = 0; i < u.length; i += 8192) m += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(m); };
 const coz64 = (m) => Uint8Array.from(atob(m), (c) => c.charCodeAt(0));
@@ -397,7 +476,7 @@ async function sifrele(o, a) {
   const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await aes(a, 'encrypt'), new TextEncoder().encode(JSON.stringify(o))));
   const h = new Uint8Array(12 + c.length); h.set(iv); h.set(c, 12); return b64(h);
 }
-async function ac(m, a) { const h = coz64(m); return temizle(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: h.slice(0, 12) }, await aes(a, 'decrypt'), h.slice(12))))); }
+async function ac(m, a) { const h = coz64(m), o = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: h.slice(0, 12) }, await aes(a, 'decrypt'), h.slice(12)))); yEski = !o.isler; return temizle(o); }
 async function api(yol, metot, token, govde, kal) {
   const k = new AbortController(), z = setTimeout(() => k.abort(), 20000);
   try {
@@ -420,7 +499,7 @@ const yaziyor = () => /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName 
 async function esitle(elle) {
   if (!Y || yIs) return;
   yIs = true; clearTimeout(yBekle);
-  const y = Y; let tekrar = 0, d = 200;
+  const y = Y; let tekrar = 0, d = 200, eksik = false;
   try {
     for (let i = 0; i < 4; i++) {
       const r = await api('yedek?v=' + (y.ver || 0), 'GET', y.token); d = r.d;
@@ -428,18 +507,20 @@ async function esitle(elle) {
       if (!r.ayni) {
         if (yaziyor()) { tekrar = 5000; break; }
         const uzak = await ac(r.veri, y.anahtar); if (Y !== y) break;
+        // İşler sekmesini bilmeyen eski bir sürümün yazdığı yedek, işlerin silindiği anlamına gelmez.
+        eksik = yEski; if (eksik) uzak.isler = nesne(nesne(y.taban).isler);
         if (yaziyor()) { tekrar = 5000; break; }
         const yeni = temizle(birlestir(y.taban || temizle({}), S, uzak)), degisti = !ayni(yeni, S);
         S = yeni; y.taban = uzak; y.ver = r.ver; y.son = r.zaman; yaz(); yYaz();
         if (degisti) ciz();
       }
       bVar = !!r.bil;
-      if (ayni(S, y.taban)) break;
+      if (ayni(S, y.taban) && !eksik) break;
       const kopya = JSON.parse(JSON.stringify(S)), p = await api('yedek', 'PUT', y.token, { veri: await sifrele(kopya, y.anahtar), eski: y.ver }); d = p.d;
       if (Y !== y) break;
       if (d === 409) { d = 200; continue; }
       if (d !== 200) break;
-      y.taban = kopya; y.ver = p.ver; y.son = p.zaman; yYaz();
+      eksik = false; y.taban = kopya; y.ver = p.ver; y.son = p.zaman; yYaz();
       if (!ayni(S, kopya)) tekrar = 1500;
       break;
     }
@@ -515,9 +596,10 @@ const bBildir = (m) => { bMesaj = m; if (ekran === 'ayar' && !yaziyor()) ciz(); 
 function plan() {
   const gun = bugun(), saat = {}, ertele = {};
   for (const [id] of IS) { saat[id] = dk(S.saat[id]); if ((S.ertele[gun] || {})[id]) ertele[id] = isDk(gun, id); }
-  return { gun, fark: -new Date().getTimezoneOffset(), saat, ertele, oldu: Object.keys(S.oldu[gun] || {}) };
+  const ek = []; for (const k of Object.keys(S.isler).sort()) if (k >= gun) for (const [, i] of isL(k)) if (i.s && !i.b && ek.length < 100) ek.push([k, dk(i.s)]);
+  return { gun, fark: -new Date().getTimezoneOffset(), saat, ertele, ek, oldu: Object.keys(S.oldu[gun] || {}) };
 }
-// Sunucuya yalnız saatler ve bugün biten işler gider; notlar, sayfa ve kitap gitmez.
+// Sunucuya yalnız saatler ve bugün biten işler gider; notlar, sayfa, kitap ve İşler sekmesindeki adlar gitmez.
 async function planYolla() {
   if (!Y || !bVar) return; const p = plan(), m = JSON.stringify(p); if (m === bPlan) return;
   bPlan = m; const r = await api('bildirim', 'PUT', Y.token, { plan: p }, true);
@@ -563,7 +645,7 @@ function bildirimEkrani() {
   if (!Y) return h + '<p class="s">Bildirim için önce aşağıdaki internet yedeğini kur.</p>';
   if (Notification.permission === 'denied') return h + '<p class="s">Bildirim izni kapalı. iPhone’da Ayarlar, Bildirimler, Gelişim yolundan izin ver.</p>';
   if (bUc && Notification.permission === 'granted') return h + '<p>Açık. Saati gelen iş bitmediyse haber verir.</p><div class="iki"><button class="d c" data-is="bDene">Deneme gönder</button><button class="d c" data-is="bKapat">Kapat</button></div>' + m;
-  return h + '<p class="s">Saati gelen iş bitmediyse telefonuna haber gelir. Bunun için sunucu işlerin saatini ve bugün hangisinin bittiğini görür.</p><button class="d g" data-is="bAc">Bildirimi aç</button>' + m;
+  return h + '<p class="s">Saati gelen iş bitmediyse telefonuna haber gelir. Bunun için sunucu işlerin saatini ve bugün hangisinin bittiğini görür. İşler sekmesine yazdığın adları görmez.</p><button class="d g" data-is="bAc">Bildirimi aç</button>' + m;
 }
 if (bDestek) navigator.serviceWorker.addEventListener('message', (e) => { if (E[e.data?.git] && e.data.git !== 'zikir') { G = bugun(); git(e.data.git); } });
 
@@ -667,7 +749,9 @@ let sonIs = Date.now();
 for (const o of ['pointerdown', 'input', 'scroll']) addEventListener(o, () => { if (bugun() === sonGun) sonIs = Date.now(); }, { passive: true, capture: true });
 function gunBak() {
   const t = bugun(); if (t === sonGun) return;
+  if (ekran === 'isler' && (yaziyor() || isAcik)) return; // yazarken gün değişmez, bırakınca değişir
   const eski = sonGun; sonGun = t;
+  if (ekran === 'isler') { if (G === eski) G = t; if (IG === eski) IG = t; isSon = null; ciz(); return; }
   // Okurken ya da yazarken gece yarısı geçerse ekran değişmez; uygulama 20 dakika bırakıldıysa yeni güne geçer.
   if (G === eski && (!['trade', 'kitap', 'dua', 'zikir'].includes(ekran) || Date.now() - sonIs > 12e5)) { G = t; ciz(true); }
   else if (['gun', 'hafta', 'ay'].includes(ekran)) ciz();
@@ -676,7 +760,7 @@ setInterval(gunBak, 15000);
 addEventListener('focus', gunBak); addEventListener('pageshow', gunBak);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { gunBak(); yedekle(300); } else if (yazZaman) { clearTimeout(yazZaman); yazZaman = 0; kaydet(); } if (document.hidden && Y && !ayni(S, Y.taban)) esitle(); });
 addEventListener('storage', (e) => { if (e.key === ANAHTAR && e.newValue) { try { S = temizle(JSON.parse(e.newValue)); ciz(); } catch {} } });
-if (location.hash) { const i = location.hash.slice(1); if (AD[i]) ekran = i; history.replaceState(null, '', location.pathname); }
+if (location.hash) { const i = location.hash.slice(1); if (AD[i] || i === 'isler') ekran = i; history.replaceState(null, '', location.pathname); }
 yaz(); ciz(true); yedekle(300); bildirimBak(); if (ekran === 'kitap') kitapAra();
 if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

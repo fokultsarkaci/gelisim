@@ -1,6 +1,7 @@
 // Tek kişilik şifreli yedek. Sunucu şifreyi de kayıtların içeriğini de görmez:
 // telefon, şifreden bir giriş anahtarı ve ayrı bir şifreleme anahtarı üretir, buraya yalnız ilki gelir.
-// Bildirim açıksa ek olarak işlerin saatini ve o gün hangisinin bittiğini bilir; başka bir şey bilmez.
+// Bildirim açıksa ek olarak işlerin saatini ve o gün hangisinin bittiğini bilir.
+// İşler sekmesinden yalnız saati olan bitmemiş işlerin günü ve saati gelir, adı gelmez.
 import { DurableObject } from 'cloudflare:workers';
 import { anahtarUret, gonder, cozu } from './bildirim.js';
 
@@ -23,6 +24,7 @@ function planAl(p) {
     const e = p.ertele?.[id]; o.saat[id] = m; if (Number.isInteger(e) && e >= 0 && e <= 1439) (o.ertele ||= {})[id] = e;
     if (Array.isArray(p.oldu) && p.oldu.includes(id)) o.oldu.push(id);
   }
+  o.ek = (Array.isArray(p.ek) ? p.ek : []).slice(0, 100).filter((e) => Array.isArray(e) && /^\d{4}-\d{2}-\d{2}$/.test(e[0]) && Number.isFinite(Date.parse(e[0])) && Number.isInteger(e[1]) && e[1] >= 0 && e[1] <= 1439).map((e) => [e[0], e[1]]);
   return o;
 }
 // (son, bitis] arasındaki bitmemiş işler. Planın günü geçtiyse o gün hiçbir iş bitmemiş, saatler olağan sayılır.
@@ -36,7 +38,9 @@ function isler(p, son, bitis) {
       if (t > son && t <= bitis) c.push([t, id]);
     }
   }
-  return c.sort((a, b) => a[0] - b[0]);
+  const ek = new Map();
+  for (const [g, m] of p.ek || []) { const t = Date.parse(g) + (m - p.fark) * DK; if (t > son && t <= bitis) ek.set(t, [t, 'isler', m, (ek.get(t)?.[3] || 0) + 1]); }
+  return c.concat([...ek.values()]).sort((a, b) => a[0] - b[0]);
 }
 async function ozet(t) { return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))); }
 
@@ -69,7 +73,10 @@ export class Yedek extends DurableObject {
     const l = isler(p, this.ayar('son'), simdi).filter(([t]) => simdi - t < 60 * DK);
     // Önce kaydedilir: yeniden çalışırsa aynı bildirim iki kez gitmez.
     this.ayarYaz('son', simdi); await this.kur();
-    for (const [, id] of l) await Promise.all(this.aboneler().map((a) => this.yolla(a, { is: id, baslik: IS[id][0], metin: IS[id][1] })));
+    for (const [t, id, m, n] of l) {
+      const ileti = id === 'isler' ? { is: id, etiket: 'isler-' + t, baslik: 'İşler', metin: String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0') + (n > 1 ? ', ' + n : '') + ' işin var.' } : { is: id, baslik: IS[id][0], metin: IS[id][1] };
+      await Promise.all(this.aboneler().map((a) => this.yolla(a, ileti)));
+    }
   }
   async bildirim(metot, g, site, deneme) {
     const uc = g?.abone?.uc ?? g?.uc;
