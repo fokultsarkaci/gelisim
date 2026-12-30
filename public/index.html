@@ -50,8 +50,8 @@ p{margin:0}.s{color:var(--s)}
 .kutu .isaret{position:absolute;top:6px;right:6px;width:48px;height:48px;display:grid;place-items:center}
 .isaret svg{width:28px;height:28px}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--c);padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
-nav div{max-width:456px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
-nav button{height:50px;border-radius:18px;font-weight:600;font-size:16px;color:var(--s)}
+nav div{max-width:456px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px}
+nav button{height:50px;border-radius:18px;font-weight:600;font-size:15px;color:var(--s)}
 nav [aria-current]{background:var(--a);color:var(--m)}
 .lej{display:flex;gap:18px;margin-top:10px;font-size:16px;color:var(--s)}
 .lej span{display:flex;align-items:center;gap:7px}
@@ -75,6 +75,14 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
 .cub{height:8px;border-radius:4px;background:var(--c);margin-top:14px;overflow:hidden}.cub i{display:block;height:8px;background:var(--m)}
 .sec{display:grid;grid-template-columns:1fr 1fr;background:var(--a);border-radius:20px;padding:4px;margin-top:14px}
 .sec button{height:46px;border-radius:17px;font-weight:600;color:var(--s)}.sec [aria-pressed=true]{background:#fff;color:var(--m)}
+.sec.u{grid-template-columns:repeat(3,minmax(0,1fr))}
+.og{padding:18px 0;border-bottom:1px solid var(--c)}.og h2{margin:0;display:flex;justify-content:space-between;gap:10px}.og h2 span{font-weight:600;color:var(--m)}
+.oy{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;padding:8px 0}.oy img{width:52px;height:52px;object-fit:cover;border-radius:12px;flex:none}.oy span{flex:1;overflow-wrap:anywhere}.oy b{white-space:nowrap}
+label.d{display:grid;place-items:center;margin:0;cursor:pointer;text-align:center}.gz{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;margin:0}.gz:focus-visible+label{outline:3px solid var(--p);outline-offset:2px}
+.foto{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:18px;margin-top:14px}
+.ym{display:grid;grid-template-columns:minmax(0,1fr) 74px 74px 40px;gap:6px;align-items:end;padding:10px 0;border-bottom:1px solid var(--c)}.ym label{margin:0;font-size:14px;color:var(--s);font-weight:400}.ym input{padding:10px 8px;min-height:46px;margin-top:3px}.ym button{height:46px;font-size:22px;color:var(--m)}.ym small{grid-column:1/-1;color:var(--s);font-size:15px}
+.rk{width:100%;text-align:left;background:var(--a);border-radius:20px;padding:16px 18px;margin-top:12px;overflow-wrap:anywhere}.rk i{font-style:normal;font-weight:600;color:var(--m)}.rk b,.rk span{display:block}.rk b{font-size:20px;line-height:1.3}.rk.e{background:#fff;border:1.5px solid #d5c3cc}
+.sut{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--c)}.sut span{flex:1;overflow-wrap:anywhere}.sut small{display:block;color:var(--s);font-size:15px}.sut button{height:44px;padding:0 8px;color:var(--m);font-weight:600;font-size:16px}
 .gunler{display:flex;gap:8px;overflow-x:auto;margin:14px -20px 0;padding:0 20px 2px;scrollbar-width:none}
 .gunler::-webkit-scrollbar{display:none}
 .gunler button{flex:none;height:44px;padding:0 15px;border-radius:22px;background:var(--a);color:var(--m);font-weight:600;font-size:16px}
@@ -99,7 +107,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
 .kbil{margin-top:14px;padding:16px;background:var(--a);border-radius:18px;overflow-wrap:anywhere}.kbil b,.kbil span,.kbil small{display:block}.kbil p{margin:10px 0}.kbil a{color:var(--m);display:inline-block;padding:6px 0}.kbil small{color:var(--s);font-size:15px;margin-top:6px}
 .saat input{width:150px;margin:0;text-align:center}
 #isSaat{flex:none;width:128px;margin:0;text-align:center}
-.isek{display:flex;align-items:center;gap:10px;margin-top:10px}.isek label{flex:1;margin:0;font-weight:400;color:var(--s)}.isek .d{padding:0 22px}
+.isek{display:flex;align-items:center;gap:10px;margin-top:10px}.isek label{flex:1;margin:0;font-weight:400;color:var(--s)}.isek .d{flex:none;padding:0 22px}
 .is{border-bottom:1px solid var(--c)}.is>div:first-child{display:flex;align-items:center}
 .is .tk{flex:1;display:flex;align-items:center;gap:13px;min-height:64px;padding:10px 0;text-align:left}
 .is .tk svg{flex:none;width:32px;height:32px}
@@ -109,8 +117,8 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
 .is.t circle{fill:var(--m);stroke:var(--m)}.is.t path{stroke:#fff}
 .isd{padding:0 0 16px}.isd input{margin-top:0}
 .isb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:6px 6px 6px 16px;border-radius:18px;background:var(--a)}.isb .d{min-height:44px;background:#fff;color:var(--m);font-size:16px}
-@media(max-width:380px){nav{padding-left:6px;padding-right:6px}nav button{font-size:15px}}
-@media(max-width:350px){nav button{font-size:14px}.kutu b{font-size:18px}.sira b,h1{font-size:27px}.sat>span:first-child{width:96px}}
+@media(max-width:380px){nav{padding-left:6px;padding-right:6px}nav button{font-size:14px}}
+@media(max-width:350px){nav button{font-size:13px}.kutu b{font-size:18px}.sira b,h1{font-size:27px}.sat>span:first-child{width:96px}}
 </style>
 </head>
 <body>
@@ -156,9 +164,25 @@ function bilgiAl(b) {
   b = nesne(b); if (!metin(b.ara)) return null;
   return { ara: metin(b.ara, 200), baslik: metin(b.baslik, 200), yazar: metin(b.yazar, 200), toplam: sayi(b.toplam, 9999), ozet: metin(b.ozet, 1500), adres: /^https:\/\/tr\.wikipedia\.org\//.test(b.adres) ? metin(b.adres, 500) : '' };
 }
+const OGUN = [['kah', 'Kahvaltı'], ['ogl', 'Öğle'], ['ara', 'Ara öğün'], ['aks', 'Akşam']], FOTO_GUN = 14;
+const ond = (x, en) => { const v = Number(String(x ?? '').trim().replace(',', '.')); return Number.isFinite(v) && v > 0 ? Math.min(Math.round(v * 100) / 100, en) : 0; };
+// Sağlık kayıtları. Küçük öğün resimleri iki hafta sonra silinir, yedek sınırı dolmasın diye.
+function saglikAl(h) {
+  h = nesne(h); const s = { ogun: {}, rnd: {}, kilo: {}, tahlil: {}, hedef: 0 }, esik = ekle(bugun(), -FOTO_GUN);
+  const hd = sayi(h.hedef, 5000); s.hedef = hd ? Math.max(1800, hd) : 0;
+  for (const [k, x] of Object.entries(nesne(h.ogun))) if (TK.test(k)) {
+    const o = {};
+    for (const [id, i] of Object.entries(nesne(x)).slice(0, 30)) { const n = nesne(i), y = (Array.isArray(n.y) ? n.y : []).slice(0, 25).filter(Array.isArray).map((a) => [metin(a[0], 80).trim() || 'Yemek', sayi(a[1], 5000), sayi(a[2], 400)]); if (IK.test(id) && y.length && OGUN.some((q) => q[0] === n.o)) o[id] = { o: n.o, y, ...(metin(n.n) ? { n: metin(n.n, 500) } : {}), ...(k >= esik && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(n.r) && n.r.length < 12000 ? { r: n.r } : {}) }; }
+    if (Object.keys(o).length) s.ogun[k] = o;
+  }
+  for (const [id, x] of Object.entries(nesne(h.rnd)).slice(0, 500)) { const n = nesne(x); if (IK.test(id) && TK.test(n.g) && SK.test(n.s) && metin(n.b).trim()) s.rnd[id] = { g: n.g, s: n.s, b: metin(n.b, 120).trim(), y: metin(n.y, 200), d: metin(n.d, 120), n: metin(n.n, 1000), c: metin(n.c, 5000) }; }
+  for (const [k, x] of Object.entries(nesne(h.kilo))) if (TK.test(k) && ond(x, 400) >= 30) s.kilo[k] = ond(x, 400);
+  for (const [id, x] of Object.entries(nesne(h.tahlil)).slice(0, 2000)) { const n = nesne(x); if (IK.test(id) && TK.test(n.g) && metin(n.a).trim() && metin(n.d).trim()) s.tahlil[id] = { g: n.g, a: metin(n.a, 80).trim(), d: metin(n.d, 60).trim(), b: metin(n.b, 20).trim() }; }
+  return s;
+}
 function temizle(h) {
   h = nesne(h);
-  const s = { v: 1, bas: TK.test(h.bas) ? h.bas : bugun(), oldu: {}, saat: {}, ertele: {}, not: {}, yuru: {}, duaYer: {}, duaBitti: {}, zikir: {}, isler: {}, kuran: sayi(h.kuran, 604), punto: sayi(h.punto, 26) || 19, kitap: {}, bitenler: [] };
+  const s = { v: 1, bas: TK.test(h.bas) ? h.bas : bugun(), oldu: {}, saat: {}, ertele: {}, not: {}, yuru: {}, duaYer: {}, duaBitti: {}, zikir: {}, isler: {}, saglik: saglikAl(h.saglik), kuran: sayi(h.kuran, 604), punto: sayi(h.punto, 26) || 19, kitap: {}, bitenler: [] };
   for (const [id, , v] of IS) { const x = nesne(h.saat)[id]; s.saat[id] = /^([01]\d|2[0-3]):[0-5]\d$/.test(x) ? x : v; }
   const gez = (o, f) => { for (const [k, x] of Object.entries(nesne(o))) if (TK.test(k)) f(k, x); };
   gez(h.oldu, (k, x) => { const o = {}; for (const [id] of IS) if (nesne(x)[id]) o[id] = 1; if (Object.keys(o).length) s.oldu[k] = o; });
@@ -276,6 +300,7 @@ const E = {
     for (const id of sr) if (id !== ilk) { const v = oldu(G, id); h += '<div class="kutu' + (v ? ' t' : '') + '"><button class="ac" data-git="' + id + '"><span>' + isSaat(G, id) + '</span><span><b>' + AD[id] + '</b><small>' + esc(altYazi(G, id)) + '</small></span></button><button class="isaret" data-isaret="' + id + '" aria-pressed="' + v + '" aria-label="' + AD[id] + (v ? ' bitti, geri al' : ' bitti olarak işaretle') + '">' + tik(v) + '</button></div>'; }
     return h + '</div>';
   },
+  saglik() { return saglikEkrani(); }, ogun() { return ogunEkrani(); }, randevu() { return randevuEkrani(); },
   isler() {
     return ustOk(isGun(IG), 'isler-', 'isler+', IG < ekle(bugun(), 30)) + '<h1 id="isBas">' + isBaslik() + '</h1><input id="isAd" type="text" maxlength="120" placeholder="Yeni iş yaz" aria-label="Yeni iş" enterkeyhint="done" autocomplete="off" style="margin-top:18px" value="' + esc(isAd) + '"><div class="isek"><label for="isSaat">Saat, istersen</label><input id="isSaat" type="time" value="' + isVakit + '"><button class="d" data-is="isEkle">Ekle</button></div><div id="isListe">' + isListe() + '</div>';
   },
@@ -369,8 +394,8 @@ const kuranAlt = () => S.kuran ? '604 sayfanın ' + S.kuran + '. sayfasındasın
 function ciz(basa) {
   const y = scrollY;
   app.innerHTML = (kayitVar ? '' : '<p class="uyari">Bu tarayıcı kayıt tutmaya izin vermiyor. Yaptığın işaretler sayfa kapanınca silinir.</p>') + (bozuk ? '<p class="uyari">Eski kayıt okunamadı. Bir kopyası telefonda saklandı.</p>' : '') + E[ekran]();
-  const ana = ['gun', 'isler', 'hafta', 'ay', 'ayar'].includes(ekran) ? ekran : 'gun';
-  nav.innerHTML = '<div>' + [['gun', 'Gün'], ['isler', 'İşler'], ['hafta', 'Hafta'], ['ay', 'Ay'], ['ayar', 'Ayarlar']].map(([i, a]) => '<button data-git="' + i + '"' + (i === ana ? ' aria-current="page"' : '') + '>' + a + '</button>').join('') + '</div>';
+  const ana = ['gun', 'isler', 'saglik', 'hafta', 'ay', 'ayar'].includes(ekran) ? ekran : ['ogun', 'randevu'].includes(ekran) ? 'saglik' : 'gun';
+  nav.innerHTML = '<div>' + [['gun', 'Gün'], ['isler', 'İşler'], ['saglik', 'Sağlık'], ['hafta', 'Hafta'], ['ay', 'Ay'], ['ayar', 'Ayarlar']].map(([i, a]) => '<button data-git="' + i + '"' + (i === ana ? ' aria-current="page"' : '') + '>' + a + '</button>').join('') + '</div>';
   if (!basa) { scrollTo(0, y); return; }
   scrollTo(0, 0);
   const secili = app.querySelector('.gunler [aria-pressed=true]');
@@ -380,6 +405,9 @@ function ciz(basa) {
 function git(e) {
   if (e === 'gun' && ekran === 'gun') G = bugun();
   if (e === 'isler') IG = bugun();
+  if (e === 'saglik' && !['ogun', 'randevu'].includes(ekran)) G = bugun();
+  if (e !== 'ogun') ogunBirak();
+  sMesaj = '';
   isAcik = ''; isSon = null;
   if (e === 'hafta') haf = 0;
   if (e === 'ay') ay = 0;
@@ -400,8 +428,139 @@ async function kopyala() {
   try { await navigator.clipboard.writeText(m); mesaj = 'Yedek kopyalandı. Notlar’a yapıştırıp sakla.'; } catch { mesaj = 'Aşağıdaki metnin tamamını kopyalayıp sakla.'; }
   if (ekran === 'ayar') ciz();
 }
+/* ---- sağlık: öğünler, randevular, tahliller, kilo ---- */
+let sagSek = 'tabak', O = null, oNo = 0, R = null, rSil = false, sMesaj = '', sAl = false, sForm = {};
+const yeniId = () => 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6).padEnd(4, '0');
+const bin = (n) => Math.round(n).toLocaleString('tr-TR'), virgul = (n) => String(n).replace('.', ',');
+const ogTop = (o, i) => o.y.reduce((t, y) => t + (sayi(y[i], 5000)), 0);
+const gunOgun = (k) => Object.entries(S.saglik.ogun[k] || {}).sort(([a], [b]) => (a < b ? -1 : 1));
+const gunTop = (k, i) => gunOgun(k).reduce((t, [, o]) => t + ogTop(o, i), 0);
+const rndL = () => Object.entries(S.saglik.rnd).sort(([, a], [, b]) => (a.g + a.s < b.g + b.s ? -1 : 1));
+const gunFark = (k) => Math.round((tarih(k) - tarih(bugun())) / 864e5);
+const kalan = (k) => { const f = gunFark(k); return f === 0 ? 'Bugün' : f === 1 ? 'Yarın' : f > 1 ? f + ' gün kaldı' : -f + ' gün önce'; };
+const sBitir = () => { kaydet(); planYolla(); ciz(); };
+const sSoyle = () => (sMesaj ? '<p role="status" style="margin-top:14px;font-weight:600">' + esc(sMesaj) + '</p>' : '');
+function saglikEkrani() {
+  return '<h1>Sağlık</h1><div class="sec u">' + [['tabak', 'Tabak'], ['rnd', 'Randevu'], ['sonuc', 'Sonuçlar']].map(([i, a]) => '<button data-sg="sek" data-id="' + i + '" aria-pressed="' + (sagSek === i) + '">' + a + '</button>').join('') + '</div>' + (sagSek === 'tabak' ? tabak() : sagSek === 'rnd' ? randevular() : sonuclar());
+}
+function tabak() {
+  const k = gunTop(G, 1), p = gunTop(G, 2), hd = S.saglik.hedef, f = hd - k;
+  let h = '<div style="margin-top:14px">' + ustOk(gunEtiket(), 'gun-', 'gun+', G < bugun()) + '</div><h1>' + bin(k) + ' kalori</h1><p class="s">' + bin(p) + ' g protein. ' + (hd ? (f >= 0 ? 'Hedefe ' + bin(f) + ' kaldı.' : 'Hedefin ' + bin(-f) + ' üstünde.') : 'Şu an hedef yok, yalnız kayıt.') + '</p>' + (hd ? '<div class="cub"><i style="width:' + Math.min(100, k / hd * 100) + '%"></i></div>' : '');
+  for (const [id, ad] of OGUN) {
+    const l = gunOgun(G).filter(([, o]) => o.o === id);
+    h += '<section class="og"><h2>' + ad + (l.length ? '<span>' + bin(l.reduce((t, [, o]) => t + ogTop(o, 1), 0)) + '</span>' : '') + '</h2>' + l.map(([i, o]) => '<button class="oy" data-sg="ogAc" data-id="' + i + '">' + (o.r ? '<img src="' + o.r + '" alt="">' : '') + '<span>' + esc(o.y.map((y) => y[0]).join(', ')) + '</span><b>' + bin(ogTop(o, 1)) + '</b></button>').join('')
+      + '<div class="iki" style="margin-top:10px"><input class="gz" type="file" accept="image/*" id="foto-' + id + '" data-foto="' + id + '"><label class="d" for="foto-' + id + '">Fotoğraf</label><button class="d c" data-sg="ogYeni" data-id="' + id + '">Yazarak</button></div></section>';
+  }
+  return h + '<label for="sHedef">Günlük kalori hedefi</label><input id="sHedef" data-sf="hedef" type="text" inputmode="numeric" placeholder="Boşsa hedef yok" value="' + (S.saglik.hedef || '') + '"><p class="s" style="margin-top:8px">1.800’ün altı kabul edilmez. Fotoğraftan çıkan rakamlar tahmindir.</p>';
+}
+function ogunEkrani() {
+  if (!O) return saglikEkrani();
+  let h = '<div class="ust"><button class="ok" data-git="saglik" aria-label="Sağlığa dön">' + ok(-1) + '</button><span>' + uzun(O.g) + ' ' + gunAdi(O.g) + '</span><span style="width:44px"></span></div><h1>' + OGUN.find((x) => x[0] === O.o)[1] + '</h1>';
+  if (O.buyuk || O.r) h += '<img class="foto" src="' + (O.buyuk || O.r) + '" alt="Öğün fotoğrafı">';
+  h += '<label for="ogNot">' + (O.buyuk ? 'Fotoğrafta görünmeyen var mı?' : 'Ne yedin?') + '</label><textarea id="ogNot" data-og="not" style="min-height:76px" placeholder="Örnek: iki dilim ekmek, bir ayran">' + esc(O.n) + '</textarea>';
+  if (!O.id) h += '<button class="d g" data-is="ogHesap"' + (O.bekle ? ' disabled' : '') + '>' + (O.bekle ? 'Hesaplanıyor…' : 'Kaloriyi hesapla') + '</button>';
+  if (O.m) h += '<p role="status" style="margin-top:12px;font-weight:600">' + esc(O.m) + '</p>';
+  if (O.y.length) {
+    h += '<div style="margin-top:12px">' + O.y.map((y, i) => '<div class="ym"><label>Yemek<input data-og="0" data-i="' + i + '" maxlength="80" value="' + esc(y[0]) + '"></label><label>Kalori<input data-og="1" data-i="' + i + '" inputmode="numeric" value="' + (y[1] || '') + '"></label><label>Protein<input data-og="2" data-i="' + i + '" inputmode="numeric" value="' + (y[2] || '') + '"></label><button data-sg="ogSat" data-id="' + i + '" aria-label="Satırı sil">×</button>' + (O.por[i] ? '<small>' + esc(O.por[i]) + '</small>' : '') + '</div>').join('') + '</div><p id="ogTop" style="margin-top:14px;font-size:20px;font-weight:700">' + ogYazi() + '</p>' + (O.ac ? '<p class="s">' + esc(O.ac) + '</p>' : '');
+    h += '<div class="iki">' + [['0.5', 'Yarısı'], ['1.25', 'Biraz fazla'], ['1.5', '1,5 katı']].map(([m, a]) => '<button class="d c" style="padding:0 6px;font-size:16px" data-sg="ogKat" data-id="' + m + '">' + a + '</button>').join('') + '</div>';
+  }
+  return h + '<div class="iki"><button class="d c" data-is="ogSatir">Satır ekle</button>' + (O.y.length ? '<button class="d" data-is="ogKaydet">Kaydet</button>' : '') + '</div>' + (O.id ? '<button class="d c g" data-is="ogSil">Öğünü sil</button>' : '');
+}
+const ogYazi = () => 'Toplam ' + bin(ogTop(O, 1)) + ' kalori, ' + bin(ogTop(O, 2)) + ' g protein';
+function ogunBirak() { oNo++; O = null; }
+function kucult(src, en, q) { return new Promise((tamam, olmadi) => { const im = new Image(); im.onload = () => { const o = Math.min(1, en / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * o)); c.height = Math.max(1, Math.round(im.naturalHeight * o)); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); tamam(c.toDataURL('image/jpeg', q)); }; im.onerror = olmadi; im.src = src; }); }
+function ogAc(o, id, i) { ogunBirak(); O = { g: G, o, id: id || '', y: i ? i.y.map((y) => [...y]) : [], por: [], n: i?.n || '', r: i?.r || '', buyuk: '', m: '', ac: '' }; ekran = 'ogun'; ciz(true); }
+async function fotoAl(t) {
+  const f = t.files?.[0], o = t.dataset.foto; t.value = ''; if (!f) return;
+  ogAc(o); const b = O; b.bekle = true; b.m = 'Fotoğraf hazırlanıyor…'; ciz();
+  try {
+    const src = await new Promise((a, c) => { const r = new FileReader(); r.onload = () => a(r.result); r.onerror = c; r.readAsDataURL(f); });
+    const buyuk = await kucult(src, 1024, 0.8), r = await kucult(buyuk, 120, 0.55); if (O !== b) return; b.buyuk = buyuk; b.r = r; b.m = '';
+  } catch { b.m = 'Bu fotoğraf açılamadı. Başka bir fotoğraf dene ya da yazarak ekle.'; }
+  b.bekle = false; if (O === b) ciz();
+}
+async function ogHesap() {
+  const b = O; if (!b || b.bekle) return; const not = b.n.trim();
+  if (!b.buyuk && !not) { b.m = 'Önce ne yediğini yaz.'; ciz(); return; }
+  if (!Y) { b.m = 'Bunun için Ayarlar’da internet yedeği açık olmalı. Satırları elle de ekleyebilirsin.'; ciz(); return; }
+  document.activeElement?.blur(); b.bekle = true; b.m = 'Tabağına bakılıyor, bir dakika sürebilir.'; ciz();
+  const r = await api('kalori', 'POST', Y.token, { foto: b.buyuk.split(',')[1] || '', not }, false, 90000); if (O !== b) return;
+  b.bekle = false; b.m = '';
+  if (r.d === 200) { b.y = r.yemekler.map((y) => [y.ad, y.kalori, y.protein]); b.por = r.yemekler.map((y) => y.porsiyon); b.ac = r.aciklama; if (!b.y.length) b.m = b.ac || 'Yemek görünmüyor. Ne yediğini yazıp yeniden dene.'; }
+  else b.m = r.d === 0 ? 'İnternete ulaşılamadı. Satırları elle ekleyebilirsin.' : r.d === 429 ? 'Bugünkü hesaplama sınırı doldu. Satırları elle ekle.' : r.d === 401 ? hataYaz(401) : 'Hesaplanamadı. Yeniden dene ya da satırları elle ekle.';
+  ciz();
+}
+/* ---- randevu ---- */
+function rndKart([id, i]) { const g = i.g < bugun(); return '<button class="rk' + (g ? ' e' : '') + '" data-sg="rnAc" data-id="' + id + '"><i>' + kalan(i.g) + '</i><b>' + esc(i.b) + '</b><span>' + uzun(i.g) + ' ' + gunAdi(i.g) + ', ' + i.s + '</span>' + (i.y ? '<span class="s">' + esc(i.y) + '</span>' : '') + (i.d ? '<span class="s">' + esc(i.d) + '</span>' : '') + (i.n && !g ? '<span style="margin-top:8px">' + esc(i.n) + '</span>' : '') + (i.c ? '<span style="margin-top:8px"><strong>Sonuç:</strong> ' + esc(i.c) + '</span>' : g ? '<span style="margin-top:8px;color:var(--m);font-weight:600">Doktorun ne dediğini yaz</span>' : '') + '</button>'; }
+function randevular() {
+  const l = rndL(), t = bugun(), y = l.filter(([, i]) => i.g >= t), e = l.filter(([, i]) => i.g < t).reverse();
+  let h = '<h2>Yaklaşan</h2>' + (y.length ? y.map(rndKart).join('') : '<p class="s">Yaklaşan randevun yok.</p>') + '<button class="d g" data-sg="rnAc" data-id="">Randevu ekle</button>';
+  h += '<p class="s" style="margin-top:12px">' + (Y && bVar ? 'Her randevu iki gün önce saat 10:00’da bildirilir.' : 'Hatırlatma için Ayarlar’dan bildirimi aç.') + '</p>' + sSoyle();
+  if (e.length) h += '<h2>Geçmiş</h2>' + e.map(rndKart).join('');
+  return h + '<button class="d c g" data-is="sAlAc">Hazır metinden ekle</button>' + (sAl ? '<label for="sAlM">Claude’un verdiği metin</label><textarea id="sAlM" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><button class="d g" data-is="sAlYap">Ekle</button>' : '');
+}
+function randevuEkrani() {
+  if (!R) return saglikEkrani();
+  const a = (k, ad, ek) => '<label for="rn-' + k + '">' + ad + '</label><input id="rn-' + k + '" data-rn="' + k + '" value="' + esc(R[k]) + '" ' + (ek || 'maxlength="120" autocomplete="off"') + '>';
+  return '<div class="ust"><button class="ok" data-git="saglik" aria-label="Randevulara dön">' + ok(-1) + '</button><span>Randevu</span><span style="width:44px"></span></div><h1>' + (R.id ? 'Randevuyu düzenle' : 'Yeni randevu') + '</h1>' + a('b', 'Bölüm', 'maxlength="120" autocomplete="off" placeholder="Örnek: Göz"') + '<div class="iki" style="margin-top:0"><div>' + a('g', 'Gün', 'type="date"') + '</div><div>' + a('s', 'Saat', 'type="time"') + '</div></div>' + a('y', 'Hastane') + a('d', 'Doktor')
+    + '<label for="rn-n">Hazırlık ve soracakların</label><textarea id="rn-n" data-rn="n" style="min-height:90px">' + esc(R.n) + '</textarea>' + (R.id ? '<label for="rn-c">Sonuç, doktor ne dedi?</label><textarea id="rn-c" data-rn="c">' + esc(R.c) + '</textarea>' : '') + sSoyle() + '<button class="d g" data-is="rnKaydet">Kaydet</button>' + (R.id ? '<button class="d c g" style="margin-top:10px" data-is="rnSil">' + (rSil ? 'Evet, randevuyu sil' : 'Randevuyu sil') + '</button>' : '');
+}
+/* ---- sonuçlar ---- */
+const TAHLIL = [['Total testosteron', 'ng/dL'], ['Açlık şekeri', 'mg/dL'], ['HbA1c', '%'], ['TSH', 'mIU/L'], ['B12', 'pg/mL'], ['D vitamini', 'ng/mL'], ['Ferritin', 'ng/mL'], ['Hemoglobin', 'g/dL'], ['ALT', 'U/L'], ['Kreatinin', 'mg/dL'], ['LDL', 'mg/dL'], ['Trigliserit', 'mg/dL'], ['Tansiyon', 'mmHg']];
+const TAKVIYE = [['Kullanılabilir', [['Kreatin, günde 3 g', 'Kas ve kuvvet için, testosteron için değil. Kan tahlilinden sonra başla, kreatinin sonucunu yükseltebilir. Böbrek hastalığı veya bipolar öyküsü varsa önce doktora sor.'], ['Çinko, günde 10-15 mg', 'Eksikse işe yarar. Günde 25 mg’ı geçme.'], ['D vitamini', 'Yalnız tahlilde düşükse, doktorun verdiği dozda.'], ['Magnezyum', 'Beslenmede azsa. Böbrek hastalığında kullanma.']]], ['Doktora sormadan başlama', [['Ashwagandha', 'Testosteronu biraz artırabiliyor, ama karaciğer hasarı ve tiroit sorunu bildirildi.'], ['Safran', 'Antidepresanla birlikte önce psikiyatriste sor.'], ['Çemen otu özü', 'Etkisi küçük, kanıtı çok zayıf. Kan şekerini düşürebilir.']]], ['Alma', [['Tongkat Ali', 'Avrupa Gıda Güvenliği Otoritesi DNA hasarı şüphesiyle güvenli bulmadı.'], ['Tribulus', 'On çalışmanın sekizinde hormon değişmedi.'], ['Hazır testosteron artırıcılar', 'İçeriklerin çoğunun kanıtı yok.'], ['Reçetesiz hormon ve SARM', 'Vücudun kendi üretimini durdurabilir.']]]];
+function kiloSvg(l) {
+  if (l.length < 2) return ''; const v = l.map((x) => x[1]), a = Math.min(...v) - 1, u = Math.max(...v) + 1, t0 = +tarih(l[0][0]), t1 = +tarih(l.at(-1)[0]), X = (k) => (10 + (tarih(k) - t0) / (t1 - t0) * 326).toFixed(1), Yy = (n) => (12 + (u - n) / (u - a) * 116).toFixed(1);
+  return '<svg viewBox="0 0 346 140" role="img" aria-label="Kilo değişimi" style="display:block;width:100%;margin-top:12px"><path d="' + l.map(([k, n], i) => (i ? 'L' : 'M') + X(k) + ' ' + Yy(n)).join('') + '" fill="none" stroke="#6b3a55" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>' + l.map(([k, n]) => '<circle cx="' + X(k) + '" cy="' + Yy(n) + '" r="4.5" fill="#6b3a55"/>').join('') + '</svg><div class="ust"><span>' + uzun(l[0][0]) + '</span><span>' + uzun(l.at(-1)[0]) + '</span></div>';
+}
+function sonuclar() {
+  const kl = Object.entries(S.saglik.kilo).sort(([a], [b]) => (a < b ? -1 : 1)), son = kl.at(-1), f = kl.length > 1 ? Math.round((kl[0][1] - son[1]) * 10) / 10 : 0, F = sForm;
+  let h = '<h2>Kilo</h2>' + (son ? '<p><strong>' + virgul(son[1]) + ' kilo</strong>, ' + uzun(son[0]) + '.' + (f ? ' Başlangıçtan ' + virgul(Math.abs(f)) + ' kilo ' + (f > 0 ? 'az' : 'fazla') + '.' : '') + '</p>' : '<p class="s">Haftada üç sabah, aç karnına tartıl.</p>') + kiloSvg(kl);
+  h += '<div class="isek"><input data-sf="kilo" aria-label="Bugünkü kilon" inputmode="decimal" placeholder="Bugünkü kilon" style="margin:0" value="' + esc(F.kilo) + '"><button class="d" data-is="kiloKaydet">Kaydet</button></div>' + (son ? '<button class="d c g" style="margin-top:10px" data-sg="kiloSil" data-id="' + son[0] + '">Son ölçümü sil</button>' : '');
+  h += '<h2>Tahlil sonuçları</h2><label for="tA" style="margin-top:0">Tahlil</label><input id="tA" data-sf="tA" list="tL" maxlength="80" autocomplete="off" placeholder="Örnek: Total testosteron" value="' + esc(F.tA) + '"><datalist id="tL">' + TAHLIL.map(([a]) => '<option value="' + a + '">').join('') + '</datalist><div class="iki" style="margin-top:0"><label for="tD">Sonuç<input id="tD" data-sf="tD" maxlength="60" autocomplete="off" value="' + esc(F.tD) + '"></label><label for="tB">Birim<input id="tB" data-sf="tB" maxlength="20" autocomplete="off" value="' + esc(F.tB) + '"></label></div><label for="tG">Tarih</label><input id="tG" data-sf="tG" type="date" value="' + esc(F.tG || bugun()) + '"><button class="d g" data-is="tahlilEkle">Sonucu ekle</button>' + sSoyle();
+  h += Object.entries(S.saglik.tahlil).sort(([, a], [, b]) => (a.g > b.g ? -1 : a.g < b.g ? 1 : a.a.localeCompare(b.a, 'tr'))).map(([id, t]) => '<div class="sut"><span>' + esc(t.a) + '<small>' + uzun(t.g) + ' ' + t.g.slice(0, 4) + '</small></span><b>' + esc(t.d) + ' ' + esc(t.b) + '</b><button data-sg="tSil" data-id="' + id + '" aria-label="' + esc(t.a) + ' sonucunu sil">Sil</button></div>').join('');
+  h += '<p class="s" style="margin-top:12px">Sonucu doktorunla değerlendir. Testosteron sabah aç karnına bakılır, düşük çıkarsa başka bir sabah tekrarlanır.</p><h2>Takviyeler</h2>';
+  return h + TAKVIYE.map(([b, l]) => '<p style="margin-top:16px;font-weight:700;color:var(--m)">' + b + '</p>' + l.map(([a, n]) => '<div class="not"><strong>' + a + '</strong><small>' + n + '</small></div>').join('')).join('');
+}
+/* ---- eylemler ---- */
+const SAGLIK = {
+  ogHesap, ogSatir() { O.y.push(['', 0, 0]); ciz(); const l = app.querySelectorAll('[data-og="0"]'); l[l.length - 1].focus(); },
+  ogKaydet() { const id = O.id || yeniId(), y = O.y.filter((x) => String(x[0]).trim() || sayi(x[1], 5000)).map((x) => [String(x[0]).trim().slice(0, 80) || 'Yemek', sayi(x[1], 5000), sayi(x[2], 400)]); if (!y.length) { O.m = 'Yemeğin adını ve kalorisini yaz.'; ciz(); return; } (S.saglik.ogun[O.g] ||= {})[id] = { o: O.o, y, ...(O.n.trim() ? { n: O.n.trim().slice(0, 500) } : {}), ...(O.r ? { r: O.r } : {}) }; ogunBirak(); ekran = 'saglik'; sBitir(); scrollTo(0, 0); },
+  ogSil() { const g = S.saglik.ogun[O.g]; if (g) { delete g[O.id]; if (!Object.keys(g).length) delete S.saglik.ogun[O.g]; } ogunBirak(); ekran = 'saglik'; sBitir(); },
+  rnKaydet() { if (!R.b.trim() || !TK.test(R.g) || !SK.test(R.s.slice(0, 5))) { sMesaj = 'Bölümü, günü ve saati yaz.'; ciz(); return; } S.saglik.rnd[R.id || yeniId()] = { g: R.g, s: R.s.slice(0, 5), b: R.b.trim().slice(0, 120), y: R.y.trim(), d: R.d.trim(), n: R.n.trim(), c: R.c.trim() }; R = null; sMesaj = 'Randevu kaydedildi.'; ekran = 'saglik'; sBitir(); scrollTo(0, 0); },
+  rnSil() { if (!rSil) { rSil = true; ciz(); return; } delete S.saglik.rnd[R.id]; R = null; sMesaj = 'Randevu silindi.'; ekran = 'saglik'; sBitir(); },
+  kiloKaydet() { const v = ond(sForm.kilo, 400); if (v < 30) { sMesaj = 'Kiloyu 116,4 gibi yaz.'; ciz(); return; } S.saglik.kilo[bugun()] = v; sForm.kilo = ''; sMesaj = ''; sBitir(); },
+  tahlilEkle() { const F = sForm, g = F.tG || bugun(); if (!F.tA?.trim() || !F.tD?.trim() || !TK.test(g)) { sMesaj = 'Tahlilin adını ve sonucunu yaz.'; ciz(); return; } S.saglik.tahlil[yeniId()] = { g, a: F.tA.trim().slice(0, 80), d: F.tD.trim().slice(0, 60), b: (F.tB || '').trim().slice(0, 20) }; sForm = { tG: g }; sMesaj = 'Sonuç eklendi.'; sBitir(); },
+  sAlAc() { sAl = !sAl; sMesaj = ''; ciz(); },
+  sAlYap() {
+    let h; try { h = JSON.parse(document.getElementById('sAlM').value.trim()); } catch {}
+    if (h?.tur !== 'gelisim-saglik') { sMesaj = 'Metin okunamadı. Tamamını kopyaladığından emin ol.'; ciz(); return; }
+    const y = saglikAl(h), isl = temizle({ isler: h.isler }).isler; let n = 0;
+    for (const b of ['rnd', 'kilo', 'tahlil']) for (const [k, x] of Object.entries(y[b])) if (!S.saglik[b][k]) { S.saglik[b][k] = x; n++; }
+    for (const [k, l] of Object.entries(isl)) for (const [id, i] of Object.entries(l)) if (!(S.isler[k] || {})[id]) { isKoy(k, id, i); n++; }
+    sAl = false; sMesaj = n ? n + ' kayıt eklendi.' : 'Bunlar zaten ekli.'; sBitir();
+  }
+};
+function saglikYap(d) {
+  const id = d.id;
+  if (d.sg === 'sek') { sagSek = id; sMesaj = ''; sAl = false; G = bugun(); ciz(true); }
+  else if (d.sg === 'ogYeni') ogAc(id);
+  else if (d.sg === 'ogAc') { const i = (S.saglik.ogun[G] || {})[id]; if (i) ogAc(i.o, id, i); }
+  else if (d.sg === 'ogSat') { O.y.splice(id, 1); O.por.splice(id, 1); ciz(); }
+  else if (d.sg === 'ogKat') { O.y = O.y.map((y) => [y[0], Math.round(sayi(y[1], 5000) * id), Math.round(sayi(y[2], 400) * id)]); O.por = []; ciz(); }
+  else if (d.sg === 'rnAc') { const i = S.saglik.rnd[id]; R = { id, g: '', s: '', b: '', y: '', d: '', n: '', c: '', ...i }; rSil = false; sMesaj = ''; ekran = 'randevu'; ciz(true); }
+  else if (d.sg === 'kiloSil') { delete S.saglik.kilo[id]; sBitir(); }
+  else if (d.sg === 'tSil') { delete S.saglik.tahlil[id]; sMesaj = ''; sBitir(); }
+}
+function saglikYaz(t) {
+  const d = t.dataset;
+  if (d.rn) { if (R) R[d.rn] = t.value; }
+  else if (d.og) { if (!O) return; if (d.og === 'not') O.n = t.value; else { O.y[d.i][d.og] = d.og === '0' ? t.value : sayi(t.value, d.og === '1' ? 5000 : 400); document.getElementById('ogTop').textContent = ogYazi(); } }
+  else if (d.sf === 'hedef') { const v = sayi(t.value, 5000); if (!v || v >= 1800) { S.saglik.hedef = v; kaydet(); } }
+  else { sForm[d.sf] = t.value; const b = d.sf === 'tA' && TAHLIL.find(([a]) => a === t.value); if (b) { sForm.tB = b[1]; document.getElementById('tB').value = b[1]; } }
+}
+
 const YAP = {
-  bAc() { bildirimAc(); }, bKapat() { bildirimKapat(); }, bDene() { bildirimDene(); }, kAra() { kitapAra(true); }, kSonraki() { kitapSonraki(); },
+  ...SAGLIK, bAc() { bildirimAc(); }, bKapat() { bildirimKapat(); }, bDene() { bildirimDene(); }, kAra() { kitapAra(true); }, kSonraki() { kitapSonraki(); },
   yKur() { yedekBagla(true); }, yBagla() { yedekBagla(false); }, ySimdi() { esitle(true); }, yKapat() { yedekKapat(); yMesaj = 'Yedek bu telefonda kapatıldı. İnternetteki kopya duruyor.'; ciz(); durumBak(); }, yDegis() { yDegisAcik = !yDegisAcik; yMesaj = ''; ciz(); }, yDegistir() { sifreDegistir(); },
   'gun-'() { G = ekle(G, -1); ciz(true); }, 'gun+'() { if (G < bugun()) G = ekle(G, 1); ciz(true); },
   'isler-'() { IG = ekle(IG, -1); isAcik = ''; isSon = null; ciz(true); }, 'isler+'() { if (IG < ekle(bugun(), 30)) IG = ekle(IG, 1); isAcik = ''; isSon = null; ciz(true); },
@@ -415,7 +574,7 @@ const YAP = {
   yukle() {
     let h; try { h = JSON.parse(document.getElementById('yedekm').value.trim()); } catch {}
     if (!h || h.v !== 1 || typeof h.oldu !== 'object') { mesaj = 'Bu metin bir yedek değil. Tamamını yapıştırdığından emin ol.'; ciz(); return; }
-    if (!h.isler) h.isler = S.isler; // İşler sekmesinden önce alınmış yedek
+    for (const k of ['isler', 'saglik']) if (!h[k]) h[k] = S[k]; // Bu bölümlerden önce alınmış yedek
     S = temizle(h); kaydet(); yedekAcik = false; mesaj = 'Yedek yüklendi.'; ciz();
   },
   sil() { if (!silOnay) { silOnay = true; ciz(); return; } S = temizle({}); kaydet(); silOnay = false; const acikti = !!Y; if (Y) yedekKapat(); mesaj = 'Bu telefondaki kayıtlar silindi.' + (acikti ? ' İnternetteki yedek duruyor, bağlantısı kapatıldı.' : ''); ciz(); },
@@ -426,6 +585,7 @@ document.addEventListener('click', (e) => {
   const d = b.dataset;
   if (d.git) git(d.git);
   else if (d.gi) isYap(d.gi, d.id);
+  else if (d.sg) saglikYap(d);
   else if (d.isaret) { isaretle(G, d.isaret, !oldu(G, d.isaret)); ciz(); }
   else if (d.ertele) { const o = S.ertele[G] || (S.ertele[G] = {}); if (isDk(G, d.ertele) < 1439) o[d.ertele] = (o[d.ertele] || 0) + 1; kaydet(); planYolla(); ciz(); }
   else if (d.sek) { duaSek = d.sek; duaGun = ''; ciz(true); }
@@ -438,6 +598,7 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('input', (e) => {
   const t = e.target, d = t.dataset, sy = (en) => { const v = sayi(t.value.replace(/\D/g, ''), en); t.value = v || ''; return v; };
+  if (d.og || d.rn || d.sf) { saglikYaz(t); return; }
   if (t.id === 'isAd') { isAd = t.value; return; }
   if (t.id === 'isSaat') { isVakit = t.value.slice(0, 5); return; }
   if (d.alan) { const i = (S.isler[IG] || {})[isAcik]; if (!i) return; if (d.alan === 'a') { if (t.value.trim()) i.a = t.value.trim().slice(0, 120); } else if (SK.test(t.value.slice(0, 5))) i.s = t.value.slice(0, 5); else delete i.s; }
@@ -451,6 +612,7 @@ document.addEventListener('input', (e) => {
   kaydet();
 });
 
+document.addEventListener('change', (e) => { if (e.target.dataset?.foto) fotoAl(e.target); });
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' || e.isComposing) return; const t = e.target;
   if (t.id === 'isAd' || t.id === 'isSaat') { e.preventDefault(); isEkle(); }
@@ -460,7 +622,7 @@ document.addEventListener('keydown', (e) => {
 /* ---- şifreli internet yedeği ---- */
 const YA = 'gunluk-gelisim-yedek', EN_AZ = 12;
 let Y = (() => { try { const y = JSON.parse(localStorage.getItem(YA)); return y && y.token && y.anahtar ? y : null; } catch { return null; } })();
-let yMesaj = '', yDurum, yDegisAcik = false, yIs = false, yBekle = 0, yHata = '', yEski = false;
+let yMesaj = '', yDurum, yDegisAcik = false, yIs = false, yBekle = 0, yHata = '', yEski = [];
 const yYaz = () => { try { if (Y) localStorage.setItem(YA, JSON.stringify(Y)); else localStorage.removeItem(YA); } catch {} };
 const b64 = (u) => { let m = ''; for (let i = 0; i < u.length; i += 8192) m += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(m); };
 const coz64 = (m) => Uint8Array.from(atob(m), (c) => c.charCodeAt(0));
@@ -476,9 +638,9 @@ async function sifrele(o, a) {
   const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await aes(a, 'encrypt'), new TextEncoder().encode(JSON.stringify(o))));
   const h = new Uint8Array(12 + c.length); h.set(iv); h.set(c, 12); return b64(h);
 }
-async function ac(m, a) { const h = coz64(m), o = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: h.slice(0, 12) }, await aes(a, 'decrypt'), h.slice(12)))); yEski = !o.isler; return temizle(o); }
-async function api(yol, metot, token, govde, kal) {
-  const k = new AbortController(), z = setTimeout(() => k.abort(), 20000);
+async function ac(m, a) { const h = coz64(m), o = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: h.slice(0, 12) }, await aes(a, 'decrypt'), h.slice(12)))); yEski = ['isler', 'saglik'].filter((k) => !o[k]); return temizle(o); }
+async function api(yol, metot, token, govde, kal, sure = 20000) {
+  const k = new AbortController(), z = setTimeout(() => k.abort(), sure);
   try {
     const r = await fetch('api/' + yol, { method: metot || 'GET', cache: 'no-store', keepalive: !!kal, signal: k.signal, headers: { ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(govde ? { 'Content-Type': 'application/json' } : {}) }, body: govde ? JSON.stringify(govde) : undefined });
     return { d: r.status, ...(await r.json()) };
@@ -507,8 +669,8 @@ async function esitle(elle) {
       if (!r.ayni) {
         if (yaziyor()) { tekrar = 5000; break; }
         const uzak = await ac(r.veri, y.anahtar); if (Y !== y) break;
-        // İşler sekmesini bilmeyen eski bir sürümün yazdığı yedek, işlerin silindiği anlamına gelmez.
-        eksik = yEski; if (eksik) uzak.isler = nesne(nesne(y.taban).isler);
+        // Bir bölümü bilmeyen eski sürümün yazdığı yedek, o bölümün silindiği anlamına gelmez.
+        eksik = yEski.length > 0; for (const k of yEski) uzak[k] = temizle({ [k]: nesne(y.taban)[k] })[k];
         if (yaziyor()) { tekrar = 5000; break; }
         const yeni = temizle(birlestir(y.taban || temizle({}), S, uzak)), degisti = !ayni(yeni, S);
         S = yeni; y.taban = uzak; y.ver = r.ver; y.son = r.zaman; yaz(); yYaz();
@@ -597,9 +759,10 @@ function plan() {
   const gun = bugun(), saat = {}, ertele = {};
   for (const [id] of IS) { saat[id] = dk(S.saat[id]); if ((S.ertele[gun] || {})[id]) ertele[id] = isDk(gun, id); }
   const ek = []; for (const k of Object.keys(S.isler).sort()) if (k >= gun) for (const [, i] of isL(k)) if (i.s && !i.b && ek.length < 100) ek.push([k, dk(i.s)]);
-  return { gun, fark: -new Date().getTimezoneOffset(), saat, ertele, ek, oldu: Object.keys(S.oldu[gun] || {}) };
+  const rnd = rndL().filter(([, i]) => i.g >= gun).slice(0, 50).map(([, i]) => [i.g, dk(i.s)]);
+  return { gun, fark: -new Date().getTimezoneOffset(), saat, ertele, ek, rnd, oldu: Object.keys(S.oldu[gun] || {}) };
 }
-// Sunucuya yalnız saatler ve bugün biten işler gider; notlar, sayfa, kitap ve İşler sekmesindeki adlar gitmez.
+// Sunucuya yalnız saatler, bugün biten işler ve randevuların günü ile saati gider; notlar, adlar, doktor ve hastane gitmez.
 async function planYolla() {
   if (!Y || !bVar) return; const p = plan(), m = JSON.stringify(p); if (m === bPlan) return;
   bPlan = m; const r = await api('bildirim', 'PUT', Y.token, { plan: p }, true);
@@ -644,10 +807,10 @@ function bildirimEkrani() {
   if (!bDestek) return h + '<p class="s">Bildirim için uygulamayı ana ekrandaki simgesinden aç.</p>';
   if (!Y) return h + '<p class="s">Bildirim için önce aşağıdaki internet yedeğini kur.</p>';
   if (Notification.permission === 'denied') return h + '<p class="s">Bildirim izni kapalı. iPhone’da Ayarlar, Bildirimler, Gelişim yolundan izin ver.</p>';
-  if (bUc && Notification.permission === 'granted') return h + '<p>Açık. Saati gelen iş bitmediyse haber verir.</p><div class="iki"><button class="d c" data-is="bDene">Deneme gönder</button><button class="d c" data-is="bKapat">Kapat</button></div>' + m;
-  return h + '<p class="s">Saati gelen iş bitmediyse telefonuna haber gelir. Bunun için sunucu işlerin saatini ve bugün hangisinin bittiğini görür. İşler sekmesine yazdığın adları görmez.</p><button class="d g" data-is="bAc">Bildirimi aç</button>' + m;
+  if (bUc && Notification.permission === 'granted') return h + '<p>Açık. Saati gelen iş bitmediyse haber verir. Randevularını iki gün önce saat 10:00’da hatırlatır.</p><div class="iki"><button class="d c" data-is="bDene">Deneme gönder</button><button class="d c" data-is="bKapat">Kapat</button></div>' + m;
+  return h + '<p class="s">Saati gelen iş bitmediyse telefonuna haber gelir. Bunun için sunucu işlerin saatini ve bugün hangisinin bittiğini görür. İşler sekmesine yazdığın adları görmez. Randevunun da yalnız gününü ve saatini görür, hangi doktor olduğunu görmez.</p><button class="d g" data-is="bAc">Bildirimi aç</button>' + m;
 }
-if (bDestek) navigator.serviceWorker.addEventListener('message', (e) => { if (E[e.data?.git] && e.data.git !== 'zikir') { G = bugun(); git(e.data.git); } });
+if (bDestek) navigator.serviceWorker.addEventListener('message', (e) => { const g = e.data?.git; if (g === 'randevu') { sagSek = 'rnd'; git('saglik'); } else if (E[g] && !['zikir', 'ogun'].includes(g)) { G = bugun(); git(g); } });
 
 /* ---- kitap bilgisi ---- */
 let kZaman = 0, kAday = [], kSira = 0, kDurum = '', kNo = 0;
@@ -760,7 +923,7 @@ setInterval(gunBak, 15000);
 addEventListener('focus', gunBak); addEventListener('pageshow', gunBak);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { gunBak(); yedekle(300); } else if (yazZaman) { clearTimeout(yazZaman); yazZaman = 0; kaydet(); } if (document.hidden && Y && !ayni(S, Y.taban)) esitle(); });
 addEventListener('storage', (e) => { if (e.key === ANAHTAR && e.newValue) { try { S = temizle(JSON.parse(e.newValue)); ciz(); } catch {} } });
-if (location.hash) { const i = location.hash.slice(1); if (AD[i] || i === 'isler') ekran = i; history.replaceState(null, '', location.pathname); }
+if (location.hash) { const i = location.hash.slice(1); if (i === 'randevu') { sagSek = 'rnd'; ekran = 'saglik'; } else if (AD[i] || i === 'isler') ekran = i; history.replaceState(null, '', location.pathname); }
 yaz(); ciz(true); yedekle(300); bildirimBak(); if (ekran === 'kitap') kitapAra();
 if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

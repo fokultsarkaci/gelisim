@@ -1,9 +1,11 @@
 // Tek kişilik şifreli yedek. Sunucu şifreyi de kayıtların içeriğini de görmez:
 // telefon, şifreden bir giriş anahtarı ve ayrı bir şifreleme anahtarı üretir, buraya yalnız ilki gelir.
 // Bildirim açıksa ek olarak işlerin saatini ve o gün hangisinin bittiğini bilir.
+// Randevuların yalnız günü ve saati gelir. Öğün fotoğrafı kalori tahmini için Workers AI'a gider, saklanmaz.
 // İşler sekmesinden yalnız saati olan bitmemiş işlerin günü ve saati gelir, adı gelmez.
 import { DurableObject } from 'cloudflare:workers';
 import { anahtarUret, gonder, cozu } from './bildirim.js';
+import { kalori } from './kalori.js';
 
 const EN_BUYUK = 1_000_000, DENEME = 10, SURE = 3600e3;
 const cevap = (o, status = 200) => Response.json(o, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -24,7 +26,8 @@ function planAl(p) {
     const e = p.ertele?.[id]; o.saat[id] = m; if (Number.isInteger(e) && e >= 0 && e <= 1439) (o.ertele ||= {})[id] = e;
     if (Array.isArray(p.oldu) && p.oldu.includes(id)) o.oldu.push(id);
   }
-  o.ek = (Array.isArray(p.ek) ? p.ek : []).slice(0, 100).filter((e) => Array.isArray(e) && /^\d{4}-\d{2}-\d{2}$/.test(e[0]) && Number.isFinite(Date.parse(e[0])) && Number.isInteger(e[1]) && e[1] >= 0 && e[1] <= 1439).map((e) => [e[0], e[1]]);
+  const vakit = (l, n) => (Array.isArray(l) ? l : []).slice(0, n).filter((e) => Array.isArray(e) && /^\d{4}-\d{2}-\d{2}$/.test(e[0]) && Number.isFinite(Date.parse(e[0])) && Number.isInteger(e[1]) && e[1] >= 0 && e[1] <= 1439).map((e) => [e[0], e[1]]);
+  o.ek = vakit(p.ek, 100); o.rnd = vakit(p.rnd, 50);
   return o;
 }
 // (son, bitis] arasındaki bitmemiş işler. Planın günü geçtiyse o gün hiçbir iş bitmemiş, saatler olağan sayılır.
@@ -40,7 +43,17 @@ function isler(p, son, bitis) {
   }
   const ek = new Map();
   for (const [g, m] of p.ek || []) { const t = Date.parse(g) + (m - p.fark) * DK; if (t > son && t <= bitis) ek.set(t, [t, 'isler', m, (ek.get(t)?.[3] || 0) + 1]); }
-  return c.concat([...ek.values()]).sort((a, b) => a[0] - b[0]);
+  // Randevu iki gün önce saat 10:00'da hatırlatılır; aynı güne düşenler tek bildirimde birleşir.
+  const rnd = new Map();
+  for (const [g, m] of p.rnd || []) { const t = Date.parse(g) - 2 * GUN + (600 - p.fark) * DK; if (t > son && t <= bitis) rnd.set(t, [t, 'randevu', g, (rnd.get(t)?.[3] || []).concat(m)]); }
+  return c.concat([...ek.values()], [...rnd.values()]).sort((a, b) => a[0] - b[0]);
+}
+const saatYaz = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'], HG = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+function iletiYap([t, id, m, n]) {
+  if (id === 'isler') return { is: id, etiket: 'isler-' + t, baslik: 'İşler', metin: saatYaz(m) + (n > 1 ? ', ' + n : '') + ' işin var.' };
+  if (id === 'randevu') { const d = new Date(m); return { is: id, etiket: 'randevu-' + m, baslik: 'İki gün sonra randevun var', metin: d.getUTCDate() + ' ' + AY[d.getUTCMonth()] + ' ' + HG[d.getUTCDay()] + ', saat ' + n.sort((a, b) => a - b).map(saatYaz).join(' ve ') + '.' }; }
+  return { is: id, baslik: IS[id][0], metin: IS[id][1] };
 }
 async function ozet(t) { return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))); }
 
@@ -73,8 +86,8 @@ export class Yedek extends DurableObject {
     const l = isler(p, this.ayar('son'), simdi).filter(([t]) => simdi - t < 60 * DK);
     // Önce kaydedilir: yeniden çalışırsa aynı bildirim iki kez gitmez.
     this.ayarYaz('son', simdi); await this.kur();
-    for (const [t, id, m, n] of l) {
-      const ileti = id === 'isler' ? { is: id, etiket: 'isler-' + t, baslik: 'İşler', metin: String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0') + (n > 1 ? ', ' + n : '') + ' işin var.' } : { is: id, baslik: IS[id][0], metin: IS[id][1] };
+    for (const x of l) {
+      const ileti = iletiYap(x);
       await Promise.all(this.aboneler().map((a) => this.yolla(a, ileti)));
     }
   }
@@ -109,7 +122,7 @@ export class Yedek extends DurableObject {
       this.sql.exec('INSERT INTO kayit VALUES (1, ?, ?, 1, ?)', o, govde.veri, Date.now());
       return [{ ver: 1 }];
     }
-    if (!['yedek', 'sifre', 'bildirim'].includes(yol)) return [{ hata: 'yok' }, 404];
+    if (!['yedek', 'sifre', 'bildirim', 'kalori'].includes(yol)) return [{ hata: 'yok' }, 404];
     if (this.engelli(ip)) return [{ hata: 'bekle' }, 429];
     const o = giris(token) ? await ozet(token) : null, k = this.kayit();
     if (!k) return [{ hata: 'kurulmamis' }, 404];
@@ -118,6 +131,13 @@ export class Yedek extends DurableObject {
       return [{ hata: 'sifre' }, 401];
     }
     if (yol === 'bildirim') return this.bildirim(metot, govde, site, deneme);
+    if (yol === 'kalori') {
+      if (metot !== 'POST') return [{ hata: 'gecersiz' }, 400];
+      const gun = new Date().toISOString().slice(0, 10), e = this.ayar('kalori'), kac = e?.gun === gun ? e.n : 0;
+      if (kac >= 40) return [{ hata: 'sinir' }, 429];
+      this.ayarYaz('kalori', { gun, n: kac + 1 });
+      return kalori(this.env.AI, govde);
+    }
     const bil = this.aboneler().length > 0;
     if (yol === 'yedek' && metot === 'GET') return [v === k.ver ? { ver: k.ver, zaman: k.zaman, bil, ayni: true } : { ver: k.ver, zaman: k.zaman, bil, veri: k.veri }];
     if (metot !== 'PUT' || !veriMi(govde?.veri) || !Number.isInteger(govde.eski)) return [{ hata: 'gecersiz' }, 400];

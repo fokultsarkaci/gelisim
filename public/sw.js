@@ -1,5 +1,5 @@
 // İnternet varken yeni sürümü alır, yoksa telefondaki kopyayı açar.
-const AD = 'gelisim-bulut-3', DOSYA = ['./', 'manifest.webmanifest', 'ikon-180.png', 'ikon-192.png', 'ikon-512.png'];
+const AD = 'gelisim-bulut-4', DOSYA = ['./', 'manifest.webmanifest', 'ikon-180.png', 'ikon-192.png', 'ikon-512.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(AD).then((c) => c.addAll(DOSYA)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('gelisim-') && x !== AD).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
@@ -21,7 +21,7 @@ self.addEventListener('push', (e) => {
 });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
-  const is = /^(kuran|trade|yuru|dua|kitap|isler)$/.test(e.notification.data) ? e.notification.data : 'gun';
+  const is = /^(kuran|trade|yuru|dua|kitap|isler|randevu)$/.test(e.notification.data) ? e.notification.data : 'gun';
   e.waitUntil((async () => {
     const [p] = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     if (p) { p.postMessage({ git: is }); return p.focus(); }
